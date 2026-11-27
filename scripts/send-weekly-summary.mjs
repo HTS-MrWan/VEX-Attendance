@@ -22,10 +22,31 @@ try {
 initializeApp({ credential: cert(serviceAccount) });
 const db = getFirestore();
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getStudentPrograms(student) {
+  if (!student) return ["V5"];
+  if (Array.isArray(student.programs) && student.programs.length > 0) {
+    return student.programs;
+  }
+  if (student.program) {
+    return [student.program];
+  }
+  return ["V5"];
+}
+
 function getLastName(fullName = "") {
   const parts = fullName.trim().split(/\s+/);
   return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : parts[0].toLowerCase();
 }
+
 function getFirstName(fullName = "") {
   const parts = fullName.trim().split(/\s+/);
   return parts[0].toLowerCase();
@@ -35,6 +56,7 @@ function formatDateShort(dateStr) {
   if (!dateStr) return "Never";
   try {
     const [year, month, day] = dateStr.split("-").map(Number);
+    if (!year || !month || !day) return dateStr;
     const d = new Date(year, month - 1, day);
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   } catch (e) {
@@ -42,13 +64,26 @@ function formatDateShort(dateStr) {
   }
 }
 
+function getSchoolYearStartIso() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Toronto",
+    year: "numeric",
+    month: "2-digit"
+  }).formatToParts(new Date());
+  const year = Number(parts.find(p => p.type === "year").value);
+  const month = Number(parts.find(p => p.type === "month").value);
+  const startYear = month >= 8 ? year : year - 1;
+  return `${startYear}-08-01`;
+}
+
 async function run() {
-  console.log("Fetching attendance data from Firestore...");
+  const schoolYearStartIso = getSchoolYearStartIso();
+  console.log(`Fetching attendance data from Firestore (since ${schoolYearStartIso})...`);
 
   const [progSnap, stuSnap, logSnap] = await Promise.all([
     db.collection("programs").get(),
     db.collection("students").get(),
-    db.collection("attendance").get()
+    db.collection("attendance").where("localDate", ">=", schoolYearStartIso).get()
   ]);
 
   const PINNED = ["V5", "IQ", "SRP", "SRE"];
@@ -67,10 +102,17 @@ async function run() {
   const allStudents = stuSnap.docs.map(d => ({ id: d.id, ...d.data() }));
   const allLogs = logSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-  const todayStr = new Date().toLocaleDateString("en-US", {
+  const now = new Date();
+  const todayStr = now.toLocaleDateString("en-US", {
+    timeZone: "America/Toronto",
     weekday: "long",
     year: "numeric",
     month: "long",
+    day: "numeric"
+  });
+  const shortSubjectDate = now.toLocaleDateString("en-US", {
+    timeZone: "America/Toronto",
+    month: "short",
     day: "numeric"
   });
 
@@ -89,7 +131,7 @@ async function run() {
       .sort((a, b) => b.localeCompare(a));
 
     const students = allStudents
-      .filter(s => (s.program || "V5") === progCode)
+      .filter(s => getStudentPrograms(s).includes(progCode))
       .map(s => {
         const studentCards = [s.cardId, ...(s.altCardIds || [])];
         const studentLogs = progLogs.filter(l => studentCards.includes(l.cardId));
@@ -100,15 +142,22 @@ async function run() {
         if (studentLogs.length > 0) {
           const attendedDates = [...new Set(studentLogs.map(l => l.localDate).filter(Boolean))]
             .sort((a, b) => b.localeCompare(a));
-          lastDate = attendedDates[0];
-          missed = distinctDates.filter(d => d > lastDate).length;
+          if (attendedDates.length > 0) {
+            lastDate = attendedDates[0];
+            missed = distinctDates.filter(d => d > lastDate).length;
+          }
         }
+
+        const lastDraftDate = (typeof s.lastDrafted === "object" && s.lastDrafted !== null)
+          ? s.lastDrafted[progCode]
+          : (typeof s.lastDrafted === "string" ? s.lastDrafted : null);
 
         return {
           ...s,
           missed,
           lastDate,
-          totalAttended: new Set(studentLogs.map(l => l.localDate)).size
+          lastDraftDate,
+          totalAttended: new Set(studentLogs.map(l => l.localDate).filter(Boolean)).size
         };
       })
       .sort((a, b) => {
@@ -116,12 +165,12 @@ async function run() {
         return comp !== 0 ? comp : getFirstName(a.name).localeCompare(getFirstName(b.name));
       });
 
-    // Thresholds:
-    // At-Risk: 5+ missed sessions
-    // Drifting: 3-4 missed sessions
+    // Aligned with v2.3.0 Dashboard Thresholds:
+    // At-Risk: 6+ missed sessions
+    // Drifting: 3-5 missed sessions
     // Active: 0-2 missed sessions
-    const atRisk = students.filter(s => s.missed >= 5 && distinctDates.length >= 5);
-    const drifting = students.filter(s => s.missed >= 3 && s.missed < 5 && distinctDates.length >= 3);
+    const atRisk = students.filter(s => s.missed >= 6 && distinctDates.length >= 6);
+    const drifting = students.filter(s => s.missed >= 3 && s.missed < 6 && distinctDates.length >= 3);
     const needsFollowup = students.filter(s => s.missed >= 3 && distinctDates.length >= 3);
     const active = students.filter(s => s.missed < 3 || distinctDates.length < 3);
 
@@ -138,22 +187,27 @@ async function run() {
         </div>
       `;
     } else {
-      // Sort: highest missed first in the table
       const sortedFollowup = [...needsFollowup].sort((a, b) => b.missed - a.missed);
 
       const rowsHtml = sortedFollowup.map(s => {
-        const isAtRisk = s.missed >= 5;
+        const isAtRisk = s.missed >= 6 && distinctDates.length >= 6;
         const badgeStyle = isAtRisk
           ? "background:#4c0519;color:#fda4af;border:1px solid #e11d48;"
           : "background:#451a03;color:#fde68a;border:1px solid #d97706;";
         const statusLabel = isAtRisk
           ? `${s.missed} missed (At-Risk)`
           : `${s.missed} missed (Drifting)`;
+        const draftSubtext = s.lastDraftDate
+          ? `<div style="color:#818cf8;font-size:11px;margin-top:2px;">Drafted: ${escapeHtml(formatDateShort(s.lastDraftDate))}</div>`
+          : "";
 
         return `
           <tr style="border-bottom:1px solid #243044;">
-            <td style="padding:10px 14px;color:#f8fafc;font-weight:600;font-size:13px;">${s.name}</td>
-            <td style="padding:10px 14px;color:#94a3b8;font-size:12px;">Last: ${formatDateShort(s.lastDate)}</td>
+            <td style="padding:10px 14px;color:#f8fafc;font-weight:600;font-size:13px;">
+              ${escapeHtml(s.name)}
+              ${draftSubtext}
+            </td>
+            <td style="padding:10px 14px;color:#94a3b8;font-size:12px;">Last: ${escapeHtml(formatDateShort(s.lastDate))}</td>
             <td style="padding:10px 14px;text-align:right;">
               <span style="display:inline-block;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:700;${badgeStyle}">
                 ${statusLabel}
@@ -183,12 +237,11 @@ async function run() {
 
     programSectionsHtml += `
       <div style="margin-bottom:24px;background:#141e30;border:1px solid #233149;border-radius:14px;overflow:hidden;">
-        <!-- Program Header Row -->
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:14px 18px;border-bottom:1px solid #233149;">
           <tr>
             <td style="text-align:left;vertical-align:middle;">
-              <span style="font-size:15px;font-weight:800;color:#ffffff;">${progName}</span>
-              <span style="margin-left:6px;background:#3b82f6;color:#ffffff;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:700;">${progCode}</span>
+              <span style="font-size:15px;font-weight:800;color:#ffffff;">${escapeHtml(progName)}</span>
+              <span style="margin-left:6px;background:#3b82f6;color:#ffffff;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:700;">${escapeHtml(progCode)}</span>
             </td>
             <td style="text-align:right;vertical-align:middle;font-size:12px;color:#94a3b8;">
               ${distinctDates.length} meetings held • <span style="color:#10b981;font-weight:700;">${active.length} active</span>
@@ -196,7 +249,6 @@ async function run() {
           </tr>
         </table>
 
-        <!-- Program Content -->
         <div style="padding:14px 16px;">
           ${bodyContentHtml}
         </div>
@@ -212,7 +264,6 @@ async function run() {
     <body style="margin:0;padding:24px;background:#090e17;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e2e8f0;">
       <div style="max-width:620px;margin:0 auto;background:#0d1522;border:1px solid #1a2536;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.5);">
         
-        <!-- Header -->
         <div style="padding:22px 24px;border-bottom:1px solid #1a2536;background:#111b2b;">
           <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#6366f1;text-transform:uppercase;margin-bottom:4px;">
             INNOVATION LAB
@@ -221,11 +272,10 @@ async function run() {
             Weekly Attendance Digest
           </h1>
           <p style="margin:4px 0 0 0;font-size:12px;color:#94a3b8;">
-            ${todayStr}
+            ${escapeHtml(todayStr)}
           </p>
         </div>
 
-        <!-- KPI Summary Strip -->
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1322;border-bottom:1px solid #1a2536;padding:14px 24px;">
           <tr>
             <td width="33%" style="text-align:left;">
@@ -233,22 +283,20 @@ async function run() {
               <div style="font-size:20px;font-weight:800;color:#10b981;margin-top:2px;">${totalActiveCount}</div>
             </td>
             <td width="33%" style="text-align:center;">
-              <div style="font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700;">Drifting (3–4)</div>
+              <div style="font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700;">Drifting (3–5)</div>
               <div style="font-size:20px;font-weight:800;color:#f59e0b;margin-top:2px;">${totalDriftCount}</div>
             </td>
             <td width="33%" style="text-align:right;">
-              <div style="font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700;">At-Risk (5+)</div>
+              <div style="font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700;">At-Risk (6+)</div>
               <div style="font-size:20px;font-weight:800;color:#f43f5e;margin-top:2px;">${totalAtRiskCount}</div>
             </td>
           </tr>
         </table>
 
-        <!-- Body Content -->
         <div style="padding:20px 20px 4px 20px;">
           ${programSectionsHtml}
         </div>
 
-        <!-- Footer -->
         <div style="padding:14px 24px;border-top:1px solid #1a2536;text-align:center;font-size:11px;color:#475569;">
           Automated weekly digest dispatched via GitHub Actions
         </div>
@@ -273,7 +321,7 @@ async function run() {
   await transporter.sendMail({
     from: `"Innovation Lab Attendance" <${EMAIL_USER}>`,
     to: recipients,
-    subject: `Innovation Lab: Weekly Attendance Digest (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`,
+    subject: `Innovation Lab: Weekly Attendance Digest (${shortSubjectDate})`,
     html: emailHtml
   });
 
