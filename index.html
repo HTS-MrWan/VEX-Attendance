@@ -9,6 +9,28 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='12' r='7.5' fill='none' stroke='%23cbd5e1' stroke-width='3'/><circle cx='50' cy='12' r='5' fill='none' stroke='%23475569' stroke-width='1.5'/><rect x='16' y='15' width='68' height='81' rx='10' fill='%230b1120' stroke='%2338bdf8' stroke-width='3.5'/><rect x='42' y='21' width='16' height='3.5' rx='1.75' fill='%23020617' stroke='%23334155' stroke-width='1'/><g transform='translate(20, 39) scale(0.105)'><path d='M470 55 C420 10 320 20 260 50 C210 75 160 115 125 165 C105 195 80 230 55 260 C40 280 45 305 60 315 C75 325 105 315 130 290 C155 265 180 250 200 250 C185 270 170 300 160 325 C155 340 165 355 180 355 C205 355 240 330 265 300 C320 280 380 260 450 240 C490 225 525 195 530 160 C530 140 500 135 480 145 C450 160 420 180 395 195 C410 160 440 120 470 85 C485 70 485 60 470 55 Z' fill='%2394a3b8' stroke='%2364748b' stroke-width='14'/><path d='M455 68 C405 28 315 35 260 62 C215 85 170 125 138 172 C115 205 92 238 68 266 C56 282 62 298 75 302 C90 306 115 292 138 272 C165 248 188 238 206 238 C192 258 178 286 170 308 C166 320 174 332 186 332 C206 332 235 312 256 286 C310 266 368 248 435 228 C472 215 502 188 506 158 C506 142 482 140 464 148 C436 162 408 180 385 192 C402 158 430 120 455 88 C465 76 465 70 455 68 Z' fill='%231e3a8a'/><path d='M435 90 C370 70 290 85 240 115 C195 140 160 175 140 215 C165 175 220 135 290 120 C345 108 400 112 435 90 Z' fill='%23ef4444'/><path d='M430 185 C370 205 300 230 250 255 C225 268 205 272 195 272 C215 262 250 245 295 228 C345 210 395 195 430 185 Z' fill='%23ef4444'/><path d='M140 215 C115 240 90 270 70 295 C82 298 102 288 122 270 C145 250 168 242 185 242 C165 248 145 268 135 285 C145 250 175 230 200 225 C180 220 160 218 140 215 Z' fill='%23f59e0b' stroke='%230f172a' stroke-width='6'/><path d='M175 290 C185 305 200 310 215 305 C205 295 195 285 185 275 C180 280 178 285 175 290 Z' fill='%23f59e0b' stroke='%230f172a' stroke-width='4'/><polygon points='160,200 190,175 205,205 175,208' fill='%23ffffff' stroke='%23000000' stroke-width='6'/></g></svg>">
   
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              650: '#3b495e',
+              750: '#293548',
+              850: '#162032'
+            }
+          },
+          spacing: {
+            '0.2': '0.05rem',
+            '76': '19rem'
+          },
+          scale: {
+            '98': '0.98'
+          }
+        }
+      }
+    };
+  </script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- ================= [SECTION: CUSTOM CSS ANIMATIONS] ================= -->
@@ -71,7 +93,7 @@
     </div>
 
     <!-- Permanent Inline-SVG Admin Button -->
-    <button id="toggleViewBtn" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition border border-slate-600/60 relative z-10 shadow-sm">
+    <button id="toggleViewBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 transition border border-slate-600/60 relative z-10 shadow-sm">
       <span id="toggleViewIcon" class="flex items-center justify-center">
         <!-- Shield Icon for Admin -->
         <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -166,7 +188,7 @@
   </main>
 
   <!-- Hidden Scanner Input -->
-  <input id="cardInput" type="text" class="fixed -top-96 left-0 opacity-0" autocomplete="off" />
+  <input id="cardInput" type="text" maxlength="64" class="fixed -top-96 left-0 opacity-0" autocomplete="off" />
 
   <!-- ================= [SECTION: MODAL - KIOSK PROGRAM SELECTOR] ================= -->
   <div id="kioskProgramModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
@@ -199,27 +221,36 @@
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs uppercase tracking-wider font-bold text-slate-400 mr-1">Program:</span>
         <div id="programTabsList" class="flex flex-wrap bg-slate-900 p-1 rounded-xl border border-slate-700/80 gap-1"></div>
-        <button id="addProgramBtn" class="bg-slate-700 hover:bg-slate-650 border border-slate-600 text-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+        <button id="addProgramBtn" type="button" class="bg-slate-700 hover:bg-slate-650 border border-slate-600 text-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
           <i data-lucide="plus" class="w-3.5 h-3.5 text-indigo-400"></i> Add Program
         </button>
       </div>
 
       <div class="flex gap-2">
-        <button id="tabLogsBtn" class="bg-indigo-600 px-4 py-2 rounded-lg text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition">Attendance Logs</button>
-        <button id="tabStudentsBtn" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-bold text-slate-300 transition">Registered Students</button>
+        <button id="tabLogsBtn" type="button" class="bg-indigo-600 px-4 py-2 rounded-lg text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition">Attendance Logs</button>
+        <button id="tabStudentsBtn" type="button" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-bold text-slate-300 transition">Registered Students</button>
       </div>
     </div>
 
     <!-- Actions Bar -->
     <div class="flex flex-wrap justify-between items-center gap-4">
-      <div class="text-sm font-semibold text-slate-300 flex items-center gap-2" id="currentSectionTitle">
-        Showing Records
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="text-sm font-semibold text-slate-300 flex items-center gap-2" id="currentSectionTitle">
+          Showing Records
+        </div>
+        <button id="toggleHistoryScopeBtn" type="button"
+          class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-750 text-indigo-300 border border-slate-700 transition flex items-center gap-1.5"
+          title="Switch between current school year and all-time history">
+          <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span id="historyScopeLabel">Current School Year</span>
+        </button>
       </div>
+
       <div class="flex gap-2 flex-wrap items-center">
-        <button id="userManualBtn" class="bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition">
+        <button id="userManualBtn" type="button" class="bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition">
           <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> User Manual
         </button>
-        <button id="manualEntryBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-md shadow-indigo-500/20">
+        <button id="manualEntryBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-md shadow-indigo-500/20">
           <i data-lucide="user-check" class="w-4 h-4"></i> Manual Check-In
         </button>
 
@@ -266,7 +297,7 @@
     <!-- Tab 2: Students Section -->
     <div id="studentsSection" class="hidden flex-col gap-4">
       
-      <!-- At-Risk Attention Banner (Now 6+ sessions) -->
+      <!-- At-Risk Attention Banner (6+ sessions) -->
       <div id="atRiskAlertBanner" class="hidden bg-rose-950/70 border border-rose-700/80 text-rose-200 p-4 rounded-xl flex items-center justify-between shadow-lg">
         <div class="flex items-center gap-3">
           <span class="p-2 bg-rose-900/80 rounded-lg text-rose-300">
@@ -277,7 +308,7 @@
             <p class="text-xs text-rose-300" id="atRiskBannerSubtitle">Students have missed 6 or more consecutive lab meetings.</p>
           </div>
         </div>
-        <button id="viewAtRiskQuickBtn" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap shadow-md">
+        <button id="viewAtRiskQuickBtn" type="button" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap shadow-md">
           Filter At-Risk
         </button>
       </div>
@@ -286,8 +317,8 @@
       <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800/80 p-2.5 px-4 rounded-xl border border-slate-700/80">
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold text-slate-400 mr-1">Filter Students:</span>
-          <button id="filterAllStudentsBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition">All Students</button>
-          <button id="filterAtRiskBtn" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition flex items-center gap-1.5">
+          <button id="filterAllStudentsBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition">All Students</button>
+          <button id="filterAtRiskBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition flex items-center gap-1.5">
             <span>⚠️ At-Risk Only (6+ Missed)</span>
             <span id="atRiskCountBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-rose-800 text-rose-200 font-mono">0</span>
           </button>
@@ -323,7 +354,7 @@
           <h3 id="dailyTapsStudentName" class="text-lg font-bold text-white">Student Name</h3>
           <p id="dailyTapsDate" class="text-xs text-slate-400">Date</p>
         </div>
-        <button id="closeDailyTapsBtn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
+        <button id="closeDailyTapsBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -332,7 +363,7 @@
       </div>
 
       <div class="border-t border-slate-700 pt-3 mt-3 flex justify-end">
-        <button id="closeDailyTapsFooterBtn" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-1.5 rounded-lg text-sm transition">
+        <button id="closeDailyTapsFooterBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-1.5 rounded-lg text-sm transition">
           Close
         </button>
       </div>
@@ -370,9 +401,9 @@
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Student Name</label>
           <div class="flex gap-3">
-            <input id="editFirstNameInput" type="text" placeholder="First Name" required autocomplete="off"
+            <input id="editFirstNameInput" type="text" placeholder="First Name" maxlength="80" required autocomplete="off"
               class="w-1/2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white" />
-            <input id="editLastNameInput" type="text" placeholder="Last Name" required autocomplete="off"
+            <input id="editLastNameInput" type="text" placeholder="Last Name" maxlength="80" required autocomplete="off"
               class="w-1/2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white" />
           </div>
         </div>
@@ -403,7 +434,7 @@
       <form id="mergeForm" class="flex flex-col gap-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">
-            1. Primary Student Profile <span class="text-emerald-400 font-normal">(Keep as main profile & primary ID)</span>
+            1. Primary Student Profile <span class="text-emerald-400 font-normal">(Keep as main profile &amp; primary ID)</span>
           </label>
           <select id="mergePrimarySelect" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white font-semibold text-sm">
           </select>
@@ -433,7 +464,7 @@
         <div class="flex justify-end gap-3 mt-2">
           <button type="button" id="cancelMergeBtn" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-semibold">Cancel</button>
           <button type="submit" id="submitMergeBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg text-sm transition shadow-md shadow-indigo-500/20">
-            Confirm & Merge
+            Confirm &amp; Merge
           </button>
         </div>
       </form>
@@ -450,10 +481,10 @@
           </div>
           <div>
             <h2 class="text-xl font-bold text-white">Innovation Lab User Manual</h2>
-            <p class="text-xs text-slate-400">Team Attendance & Multi-Program Operations Guide</p>
+            <p class="text-xs text-slate-400">Team Attendance &amp; Multi-Program Operations Guide</p>
           </div>
         </div>
-        <button id="closeUserManualBtn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
+        <button id="closeUserManualBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -462,7 +493,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="scan" class="w-4 h-4 text-indigo-400"></i>
-            1. Kiosk Mode & Multi-Program Keycard Scanning
+            1. Kiosk Mode &amp; Multi-Program Keycard Scanning
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Automatic Keycard Reader:</strong> Plug in any USB keycard scanner. Tapping a student keycard registers their check-in.</li>
@@ -479,7 +510,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="user-check" class="w-4 h-4 text-indigo-400"></i>
-            2. Manual Check-In & Audit Trail Tagging
+            2. Manual Check-In &amp; Audit Trail Tagging
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li>When a student forgets their keycard, click <strong>Manual Check-In</strong> on the Admin Dashboard.</li>
@@ -492,7 +523,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-400"></i>
-            3. Dynamic Multi-Program Management & Multi-Enrollment
+            3. Dynamic Multi-Program Management &amp; Multi-Enrollment
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Organized Program Ordering:</strong> Program tabs appear in the consistent order of <strong>V5 &rarr; IQ &rarr; SRP &rarr; SRE</strong>, followed chronologically by any new programs added.</li>
@@ -508,7 +539,7 @@
             4. Merge Duplicate Keycards (Linked Aliases)
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
-            <li>If a student has been issued multiple keycards, click <strong>Manage ▾</strong> > <strong>Merge Duplicate Keycards</strong>.</li>
+            <li>If a student has been issued multiple keycards, click <strong>Manage ▾</strong> &gt; <strong>Merge Duplicate Keycards</strong>.</li>
             <li>Select the <strong>Primary Profile</strong> to keep, and the <strong>Secondary Profile</strong> to merge.</li>
             <li>All historical attendance logs are reassigned to the primary student, enrolled programs are combined, and the secondary keycard ID is stored as a <strong>linked alias</strong>.</li>
             <li><strong>Both physical keycards remain active and check in the same student seamlessly.</strong></li>
@@ -518,10 +549,10 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="calendar" class="w-4 h-4 text-blue-400"></i>
-            5. Attendance Records & Edvance Translation
+            5. Attendance Records, School-Year Scope &amp; Edvance Translation
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
-            <li>Check-ins are grouped by calendar date and sorted newest first for the selected active program tab.</li>
+            <li><strong>School-Year Scope:</strong> By default, the Admin Dashboard loads records from the current school year (August 1 onward) for fast loading. Click the school-year button next to the section title anytime to toggle all-time history.</li>
             <li><strong>Clean Check-In Display:</strong> Shows an interactive tap count pill for each student. If a manual entry was recorded, an amber badge appears beside the count.</li>
             <li><strong>Daily Taps Breakdown:</strong> Hovering reveals check-in times; clicking opens the timestamp breakdown showing whether each tap was via keycard or manual entry.</li>
             <li><strong>Edvance Checkbox:</strong> Check <em>"Attendance Translated to Edvance"</em> once daily logs have been officially recorded in the school SIS. This greys out the day to prevent duplicate entries and persists across all browsers.</li>
@@ -543,13 +574,13 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
-            7. Inactivity & At-Risk Tracking (6+ Lab Sessions)
+            7. Inactivity &amp; At-Risk Tracking (6+ Lab Sessions)
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Distinct Lab Meetings:</strong> Counts unique dates students actually attended lab sessions for each program, skipping holidays, exams, and cancellations.</li>
             <li><strong>Attendance Rate:</strong> The Registered Students view clearly displays each student's cumulative percentage alongside the exact count of sessions attended versus total meetings held to date.</li>
             <li><strong>At-Risk Threshold (6+ Sessions):</strong> Students missing 6 or more consecutive program meetings trigger the Attention Required alert banner and unlock direct Gmail outreach.</li>
-            <li><strong>Draft Tracking:</strong> Creating a reminder draft automatically logs the date to the student's profile. This prevents duplicate outreach across multiple faculty members.</li>
+            <li><strong>Draft Tracking &amp; Token Auto-Refresh:</strong> Creating a reminder draft automatically logs the date to the student's profile and refreshes Google Gmail authorization if your session has been open for over an hour.</li>
             <li><strong>Quick Filter:</strong> Click <strong>"⚠️ At-Risk Only (6+ Missed)"</strong> to isolate disengaged students in one click.</li>
           </ul>
         </section>
@@ -557,21 +588,21 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
-            8. Admin Access & Safeguards
+            8. Admin Access &amp; Safeguards
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
-            <li><strong>Google SSO & Faculty Whitelist:</strong> Only verified faculty Google accounts from the approved HTS whitelist can access administrative features.</li>
+            <li><strong>Google SSO &amp; Faculty Whitelist:</strong> Only verified faculty Google accounts from the approved HTS whitelist can access administrative features.</li>
             <li><strong>Persistent Faculty Session:</strong> Once signed in via HTS Google SSO, the admin dashboard stays open during your session without timing out. Simply click <strong>"Kiosk Mode"</strong> in the top header whenever you wish to lock the screen back to student check-ins.</li>
             <li><strong>Delete ENTIRE [CODE] Program:</strong> Guarded by typing <code class="bg-slate-800 px-1.5 py-0.5 rounded text-rose-300 font-mono">Ronny is the Best!</code>. Students enrolled in other programs keep their accounts.</li>
             <li><strong>Delete [CODE] Logs / Students:</strong> Guarded by typing <code class="bg-slate-800 px-1.5 py-0.5 rounded text-rose-300 font-mono">Ronny is awesome!</code>.</li>
-            <li><strong>Individual Student Deletion:</strong> Cascades to remove their master profile, alias cards, and associated attendance logs.</li>
+            <li><strong>Individual Student Deletion:</strong> Atomically removes their master profile, alias cards, and associated attendance logs.</li>
           </ul>
         </section>
       </div>
 
       <div class="border-t border-slate-700 pt-4 mt-4 flex justify-between items-center">
-        <span class="text-xs text-slate-500 font-mono">Documentation Version: v2.2.0</span>
-        <button id="closeUserManualFooterBtn" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-5 py-2 rounded-lg text-sm transition">
+        <span class="text-xs text-slate-500 font-mono">Documentation Version: v2.3.0</span>
+        <button id="closeUserManualFooterBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-5 py-2 rounded-lg text-sm transition">
           Close Manual
         </button>
       </div>
@@ -636,9 +667,9 @@
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Student Name</label>
           <div class="flex gap-3">
-            <input id="firstNameInput" type="text" placeholder="First Name" required autocomplete="off"
+            <input id="firstNameInput" type="text" placeholder="First Name" maxlength="80" required autocomplete="off"
               class="w-1/2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white" />
-            <input id="lastNameInput" type="text" placeholder="Last Name" required autocomplete="off"
+            <input id="lastNameInput" type="text" placeholder="Last Name" maxlength="80" required autocomplete="off"
               class="w-1/2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white" />
           </div>
         </div>
@@ -732,7 +763,7 @@
       <form id="addProgramForm" class="flex flex-col gap-3">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Program Full Name</label>
-          <input id="newProgramNameInput" type="text" placeholder="e.g. STEM Racing Elite" required
+          <input id="newProgramNameInput" type="text" placeholder="e.g. STEM Racing Elite" maxlength="80" required
             class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white" />
         </div>
         <div>
@@ -800,7 +831,7 @@
           </div>
           <div id="historyRateText" class="text-xs text-slate-400 mt-1 font-medium"></div>
         </div>
-        <button id="closeHistoryBtn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
+        <button id="closeHistoryBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -814,7 +845,7 @@
       <div id="historyListContainer" class="flex-1 overflow-y-auto pr-1 space-y-4"></div>
 
       <div class="border-t border-slate-700 pt-3 mt-3 flex justify-end">
-        <button id="closeHistoryFooterBtn" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+        <button id="closeHistoryFooterBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
           Close
         </button>
       </div>
@@ -823,7 +854,7 @@
 
   <!-- ================= [SECTION: FOOTER & VERSION BADGE] ================= -->
   <div class="fixed bottom-3 right-4 text-xs font-mono text-slate-500 bg-slate-800/90 border border-slate-700/70 px-2.5 py-1 rounded-md shadow pointer-events-none select-none z-40">
-    v2.2.0
+    v2.3.0
   </div>
 
   <!-- ================= [SECTION: JAVASCRIPT APPLICATION CORE] ================= -->
@@ -832,7 +863,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
     import {
       getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, setDoc,
-      query, where, orderBy, serverTimestamp
+      query, where, orderBy, limit, writeBatch, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js";
     import {
       getAuth, signInWithPopup, GoogleAuthProvider, signOut, browserPopupRedirectResolver
@@ -859,6 +890,7 @@
     const PROGRAM_DELETE_CONFIRM_PHRASE = "Ronny is the Best!";
     const BULK_DELETE_CONFIRM_PHRASE = "Ronny is awesome!";
     const PINNED_PROGRAM_ORDER = ["V5", "IQ", "SRP", "SRE"];
+    const GOOGLE_TOKEN_MAX_AGE_MS = 50 * 60 * 1000; // Refresh proactively at 50 min (tokens expire at 60 min)
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -869,16 +901,16 @@
       hd: "hts.on.ca",
       prompt: "select_account"
     });
-    // Compose permission
     googleProvider.addScope("https://www.googleapis.com/auth/gmail.compose");
-    // Permission to read account signature settings
     googleProvider.addScope("https://www.googleapis.com/auth/gmail.settings.basic");
 
     // ================= [JS-SECTION: GLOBAL APPLICATION STATE] =================
-    let currentGoogleAccessToken = null; // Holds OAuth token for Gmail API
+    let currentGoogleAccessToken = null;
+    let googleTokenIssuedAt = 0;
     let currentView = "kiosk";
     let selectedProgramFilter = "V5";
     let filterOnlyAtRisk = false;
+    let loadAllHistory = false;
     let pendingCardId = null;
     let cachedPrograms = [];
     let cachedLogs = [];
@@ -886,6 +918,10 @@
     let edvanceStatusMap = {};
     let isProcessing = false;
     let pendingBulkDeleteType = null;
+
+    // Lookup maps for safe delegated click actions (avoids inline JSON / apostrophe bugs)
+    const dailyTapsLookup = new Map();
+    const dailyLogsDeleteLookup = new Map();
 
     // Kiosk Program Selection State
     let pendingKioskStudent = null;
@@ -1026,7 +1062,9 @@
     const closeHistoryBtn = document.getElementById("closeHistoryBtn");
     const closeHistoryFooterBtn = document.getElementById("closeHistoryFooterBtn");
 
-    // Sub-toolbar & At-Risk Controls
+    // Sub-toolbar, Scope & At-Risk Controls
+    const toggleHistoryScopeBtn = document.getElementById("toggleHistoryScopeBtn");
+    const historyScopeLabel = document.getElementById("historyScopeLabel");
     const atRiskAlertBanner = document.getElementById("atRiskAlertBanner");
     const atRiskBannerSubtitle = document.getElementById("atRiskBannerSubtitle");
     const viewAtRiskQuickBtn = document.getElementById("viewAtRiskQuickBtn");
@@ -1043,20 +1081,100 @@
     const studentsSection = document.getElementById("studentsSection");
     const studentsTableBody = document.getElementById("studentsTableBody");
 
+    // ================= [JS-SECTION: SECURITY, BATCHING & DATE HELPERS] =================
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function runChunkedBatch(operations) {
+      if (!operations || operations.length === 0) return;
+      const CHUNK_SIZE = 450; // Safely below Firestore's 500-op batch ceiling
+      for (let i = 0; i < operations.length; i += CHUNK_SIZE) {
+        const batch = writeBatch(db);
+        const slice = operations.slice(i, i + CHUNK_SIZE);
+        slice.forEach(applyOp => applyOp(batch));
+        await batch.commit();
+      }
+    }
+
+    function getSchoolYearInfo() {
+      const now = new Date();
+      const startYear = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+      return {
+        startDate: new Date(startYear, 7, 1, 0, 0, 0),
+        startIso: `${startYear}-08-01`,
+        label: `${startYear}–${startYear + 1}`
+      };
+    }
+
+    function getLogTimestampMs(log) {
+      if (log.timestamp?.toMillis) return log.timestamp.toMillis();
+      if (log.timestamp?.seconds) return log.timestamp.seconds * 1000;
+      if (typeof log._clientMs === "number") return log._clientMs;
+      return 0;
+    }
+
+    function sortCachedLogsInPlace() {
+      cachedLogs.sort((a, b) => {
+        const dateComp = (b.localDate || "").localeCompare(a.localDate || "");
+        if (dateComp !== 0) return dateComp;
+        const timeDiff = getLogTimestampMs(b) - getLogTimestampMs(a);
+        if (timeDiff !== 0) return timeDiff;
+        return (b.localTime || "").localeCompare(a.localTime || "");
+      });
+    }
+
+    async function buildEdvanceCleanupForProgram(prog) {
+      const syncSnap = await getDocs(collection(db, "edvance_sync"));
+      const ops = [];
+      const removedMapKeys = [];
+
+      syncSnap.docs.forEach(d => {
+        const id = d.id;
+        const matchesSuffixed = id.endsWith(`_${prog}`);
+        const matchesLegacyV5 = (prog === "V5" && !id.includes("_"));
+        if (matchesSuffixed || matchesLegacyV5) {
+          ops.push(batch => batch.delete(doc(db, "edvance_sync", id)));
+          removedMapKeys.push(matchesLegacyV5 ? `${id}_V5` : id);
+        }
+      });
+
+      return { ops, removedMapKeys };
+    }
+
+    async function fetchAllProgramAttendanceIds(prog) {
+      const ids = new Set();
+      const snap = await getDocs(query(collection(db, "attendance"), where("program", "==", prog)));
+      snap.docs.forEach(d => ids.add(d.id));
+
+      if (prog === "V5") {
+        // Include any early legacy logs that omitted the program field
+        cachedLogs.forEach(l => {
+          if (!l.program && l.id) ids.add(l.id);
+        });
+      }
+      return [...ids];
+    }
+
     if (window.lucide) {
       lucide.createIcons();
     }
 
     // Load initial programs from database
-    loadPrograms();
+    loadPrograms().catch(err => console.error("Initial program load error:", err));
 
     // ================= [JS-SECTION: VIEW SWITCHING CONTROLLERS] =================
     function switchToKioskMode() {
-      currentGoogleAccessToken = null; // Clear Gmail API token
+      currentGoogleAccessToken = null;
+      googleTokenIssuedAt = 0;
 
       signOut(auth).catch(() => {});
 
-      // Close open admin modals
       [
         adminAuthModal,
         editStudentModal,
@@ -1104,7 +1222,10 @@
         </svg>
       `;
 
-      loadAdminData();
+      loadAdminData().catch(err => {
+        console.error("Failed loading admin data:", err);
+        alert("Error loading admin records: " + err.message);
+      });
       const displayName = user.displayName || user.email;
       showBanner(true, `Signed in as ${displayName}`);
     }
@@ -1123,15 +1244,18 @@
 
     function renderProgramCheckboxes(containerElement, inputName, selectedList = []) {
       if (!containerElement) return;
+      const safeInputName = escapeHtml(inputName);
       containerElement.innerHTML = cachedPrograms.map(p => {
         const isChecked = selectedList.includes(p.code);
+        const safeCode = escapeHtml(p.code);
+        const safeName = escapeHtml(p.name);
         return `
           <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-750 border border-slate-700/80 cursor-pointer select-none transition">
-            <input type="checkbox" name="${inputName}" value="${p.code}" ${isChecked ? 'checked' : ''}
+            <input type="checkbox" name="${safeInputName}" value="${safeCode}" ${isChecked ? 'checked' : ''}
               class="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-600 focus:ring-0 cursor-pointer">
             <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-xs font-black px-1.5 py-0.5 rounded ${getProgramBadgeClass(p.code)}">${p.code}</span>
-              <span class="text-xs font-semibold text-white truncate" title="${p.name}">${p.name}</span>
+              <span class="text-xs font-black px-1.5 py-0.5 rounded ${getProgramBadgeClass(p.code)}">${safeCode}</span>
+              <span class="text-xs font-semibold text-white truncate" title="${safeName}">${safeName}</span>
             </div>
           </label>
         `;
@@ -1140,7 +1264,7 @@
 
     // Test Trigger: Simulates an unregistered new keycard tap
     function simulateTestScan() {
-      if (isProcessing) return;
+      if (isProcessing || currentView !== "kiosk") return;
       const testCardId = String(Math.floor(100000 + Math.random() * 900000));
       processScan(testCardId);
     }
@@ -1156,6 +1280,34 @@
       if (e.altKey && (e.key === "t" || e.key === "T")) {
         e.preventDefault();
         simulateTestScan();
+        return;
+      }
+      if (e.key === "Escape") {
+        if (!kioskProgramModal.classList.contains("hidden")) {
+          dismissKioskProgramPrompt();
+        } else if (!registerModal.classList.contains("hidden")) {
+          cancelRegisterBtn.click();
+        } else if (!dailyTapsModal.classList.contains("hidden")) {
+          closeDailyTaps();
+        } else if (!historyModal.classList.contains("hidden")) {
+          closeHistoryModal();
+        } else if (!userManualModal.classList.contains("hidden")) {
+          closeUserManual();
+        } else if (!adminAuthModal.classList.contains("hidden")) {
+          cancelAuthBtn.click();
+        } else if (!editStudentModal.classList.contains("hidden")) {
+          cancelEditStudentBtn.click();
+        } else if (!mergeModal.classList.contains("hidden")) {
+          cancelMergeBtn.click();
+        } else if (!manualEntryModal.classList.contains("hidden")) {
+          cancelManualEntryBtn.click();
+        } else if (!addProgramModal.classList.contains("hidden")) {
+          cancelAddProgramBtn.click();
+        } else if (!deleteProgramModal.classList.contains("hidden")) {
+          cancelDeleteProgramBtn.click();
+        } else if (!bulkDeleteModal.classList.contains("hidden")) {
+          cancelBulkDeleteBtn.click();
+        }
       }
     });
 
@@ -1175,7 +1327,7 @@
         userManualModal.classList.contains("hidden") &&
         kioskProgramModal.classList.contains("hidden")
       ) {
-        cardInput.focus();
+        cardInput.focus({ preventScroll: true });
       }
     }
     document.addEventListener("click", focusScannerInput);
@@ -1227,18 +1379,18 @@
       try {
         let student = null;
         
-        // 1. Check primary cardId
-        const q1 = query(collection(db, "students"), where("cardId", "==", cardId));
+        // 1. Check primary cardId (limit(1) pairs with Firestore Security Rules)
+        const q1 = query(collection(db, "students"), where("cardId", "==", cardId), limit(1));
         const snap1 = await getDocs(q1);
 
         if (!snap1.empty) {
-          student = snap1.docs[0].data();
+          student = { id: snap1.docs[0].id, ...snap1.docs[0].data() };
         } else {
           // 2. Check linked aliases (altCardIds array)
-          const q2 = query(collection(db, "students"), where("altCardIds", "array-contains", cardId));
+          const q2 = query(collection(db, "students"), where("altCardIds", "array-contains", cardId), limit(1));
           const snap2 = await getDocs(q2);
           if (!snap2.empty) {
-            student = snap2.docs[0].data();
+            student = { id: snap2.docs[0].id, ...snap2.docs[0].data() };
           }
         }
 
@@ -1287,12 +1439,14 @@
       kioskProgramButtonsList.innerHTML = enrolled.map(pCode => {
         const progObj = cachedPrograms.find(p => p.code === pCode);
         const progName = progObj ? progObj.name : pCode;
+        const safeCode = escapeHtml(pCode);
+        const safeName = escapeHtml(progName);
         return `
-          <button type="button" onclick="window.selectKioskProgram('${pCode}')"
+          <button type="button" data-action="select-kiosk-program" data-program="${safeCode}"
             class="w-full p-4 rounded-2xl bg-slate-750 hover:bg-indigo-600/90 border border-slate-700 hover:border-indigo-500 text-left flex items-center justify-between transition-all group shadow-sm active:scale-98">
             <div class="flex items-center gap-3">
-              <span class="text-xs font-black px-2.5 py-1 rounded-lg ${getProgramBadgeClass(pCode)}">${pCode}</span>
-              <span class="font-bold text-white text-base">${progName}</span>
+              <span class="text-xs font-black px-2.5 py-1 rounded-lg ${getProgramBadgeClass(pCode)}">${safeCode}</span>
+              <span class="font-bold text-white text-base">${safeName}</span>
             </div>
             <i data-lucide="check" class="w-5 h-5 text-indigo-400 group-hover:text-white transition"></i>
           </button>
@@ -1330,7 +1484,7 @@
       focusScannerInput();
     }
 
-    window.selectKioskProgram = async (chosenProgram) => {
+    async function selectKioskProgram(chosenProgram) {
       if (!pendingKioskStudent) return;
       const student = pendingKioskStudent;
       clearTimeout(kioskPromptTimeout);
@@ -1346,7 +1500,14 @@
         isProcessing = false;
         focusScannerInput();
       }
-    };
+    }
+
+    kioskProgramButtonsList.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="select-kiosk-program"]');
+      if (btn && btn.dataset.program) {
+        selectKioskProgram(btn.dataset.program);
+      }
+    });
 
     cancelKioskProgramBtn.addEventListener("click", () => {
       dismissKioskProgramPrompt();
@@ -1376,8 +1537,10 @@
         program: program,
         entryType: entryType,
         localDate: localDate,
-        localTime: localTime
+        localTime: localTime,
+        _clientMs: now.getTime()
       });
+      sortCachedLogsInPlace();
 
       const labelTag = isManual ? " [Manual Entry]" : "";
       showBanner(true, `${name} (${program}) has checked in today!${labelTag}`);
@@ -1478,7 +1641,37 @@
       focusScannerInput();
     });
 
-    // ================= [JS-SECTION: ADMIN GOOGLE SSO AUTHENTICATION] =================
+    // ================= [JS-SECTION: ADMIN GOOGLE SSO & TOKEN REFRESH] =================
+    async function authenticateAdminViaPopup() {
+      const result = await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
+      const email = (result.user.email || "").toLowerCase().trim();
+
+      if (!ADMIN_EMAILS.includes(email)) {
+        await signOut(auth);
+        currentGoogleAccessToken = null;
+        googleTokenIssuedAt = 0;
+        const unauthorizedError = new Error(`Access Denied: ${email} is not an authorized faculty administrator.`);
+        unauthorizedError.unauthorizedEmail = email;
+        throw unauthorizedError;
+      }
+
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      currentGoogleAccessToken = credential ? credential.accessToken : null;
+      googleTokenIssuedAt = currentGoogleAccessToken ? Date.now() : 0;
+      return result.user;
+    }
+
+    async function ensureGoogleAccessToken(forceRefresh = false) {
+      const isExpired = !googleTokenIssuedAt || (Date.now() - googleTokenIssuedAt > GOOGLE_TOKEN_MAX_AGE_MS);
+      if (forceRefresh || !currentGoogleAccessToken || isExpired) {
+        await authenticateAdminViaPopup();
+      }
+      if (!currentGoogleAccessToken) {
+        throw new Error("Could not acquire Gmail authorization token. Please try signing in again.");
+      }
+      return currentGoogleAccessToken;
+    }
+
     toggleViewBtn.addEventListener("click", () => {
       if (currentView === "kiosk") {
         authError.classList.add("hidden");
@@ -1508,24 +1701,14 @@
       googleSignInBtnText.textContent = "Connecting to Google...";
 
       try {
-        const result = await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
-        const email = (result.user.email || "").toLowerCase().trim();
-
-        if (ADMIN_EMAILS.includes(email)) {
-          // Whitelisted faculty email: Extract OAuth access token
-          const credential = GoogleAuthProvider.credentialFromResult(result);
-          currentGoogleAccessToken = credential ? credential.accessToken : null;
-
-          adminAuthModal.classList.add("hidden");
-          switchToAdminMode(result.user);
-        } else {
-          // Unauthorized email
-          await signOut(auth);
-          authError.innerHTML = `Access Denied: <strong class="text-white">${email}</strong> is not an authorized faculty administrator.`;
-          authError.classList.remove("hidden");
-        }
+        const user = await authenticateAdminViaPopup();
+        adminAuthModal.classList.add("hidden");
+        switchToAdminMode(user);
       } catch (err) {
-        if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+        if (err.unauthorizedEmail) {
+          authError.innerHTML = `Access Denied: <strong class="text-white">${escapeHtml(err.unauthorizedEmail)}</strong> is not an authorized faculty administrator.`;
+          authError.classList.remove("hidden");
+        } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           authError.textContent = `Sign-In Error: ${err.message}`;
           authError.classList.remove("hidden");
         }
@@ -1551,7 +1734,7 @@
     });
 
     // ================= [JS-SECTION: DAILY TAPS BREAKDOWN MODAL] =================
-    window.showDailyTaps = (studentName, dateStr, taps) => {
+    function showDailyTaps(studentName, dateStr, taps) {
       dailyTapsStudentName.textContent = studentName;
       dailyTapsDate.textContent = dateStr;
       
@@ -1573,14 +1756,14 @@
               <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tap ${idx + 1}</span>
               ${typeBadge}
             </div>
-            <span class="font-mono font-bold text-indigo-300 bg-slate-900/90 px-3 py-1 rounded-md border border-slate-700">${t.time}</span>
+            <span class="font-mono font-bold text-indigo-300 bg-slate-900/90 px-3 py-1 rounded-md border border-slate-700">${escapeHtml(t.time)}</span>
           </div>
         `;
       }).join("");
 
       dailyTapsModal.classList.remove("hidden");
       if (window.lucide) lucide.createIcons();
-    };
+    }
 
     function closeDailyTaps() {
       dailyTapsModal.classList.add("hidden");
@@ -1617,8 +1800,12 @@
     async function loadPrograms() {
       const snap = await getDocs(collection(db, "programs"));
       if (snap.empty) {
-        await setDoc(doc(db, "programs", "V5"), { name: "VEX V5", code: "V5", createdAt: serverTimestamp() });
-        await setDoc(doc(db, "programs", "IQ"), { name: "VEX IQ", code: "IQ", createdAt: serverTimestamp() });
+        try {
+          await setDoc(doc(db, "programs", "V5"), { name: "VEX V5", code: "V5", createdAt: serverTimestamp() });
+          await setDoc(doc(db, "programs", "IQ"), { name: "VEX IQ", code: "IQ", createdAt: serverTimestamp() });
+        } catch (seedErr) {
+          console.warn("Default program seeding skipped (requires admin auth):", seedErr);
+        }
         cachedPrograms = [
           { id: "V5", name: "VEX V5", code: "V5" },
           { id: "IQ", name: "VEX IQ", code: "IQ" }
@@ -1640,42 +1827,80 @@
     function renderProgramTabs() {
       programTabsList.innerHTML = cachedPrograms.map(p => {
         const isActive = p.code === selectedProgramFilter;
+        const safeCode = escapeHtml(p.code);
         return `
-          <button onclick="window.switchProgram('${p.code}')" 
+          <button type="button" data-action="switch-program" data-program="${safeCode}"
             class="px-4 py-1.5 rounded-lg text-sm font-bold transition ${
               isActive 
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' 
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }">
-            ${p.code}
+            ${safeCode}
           </button>
         `;
       }).join("");
     }
 
+    programTabsList.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="switch-program"]');
+      if (btn && btn.dataset.program) {
+        switchProgram(btn.dataset.program);
+      }
+    });
+
     function renderProgramSelectDropdown() {
-      const optionsHtml = cachedPrograms.map(p => `
-        <option value="${p.code}" ${p.code === selectedProgramFilter ? 'selected' : ''}>
-          ${p.name} (${p.code})
-        </option>
-      `).join("");
+      const optionsHtml = cachedPrograms.map(p => {
+        const safeCode = escapeHtml(p.code);
+        const safeName = escapeHtml(p.name);
+        return `
+          <option value="${safeCode}" ${p.code === selectedProgramFilter ? 'selected' : ''}>
+            ${safeName} (${safeCode})
+          </option>
+        `;
+      }).join("");
 
       manualProgramSelect.innerHTML = optionsHtml;
     }
 
-    window.switchProgram = (code) => {
+    function switchProgram(code) {
       selectedProgramFilter = code;
       filterOnlyAtRisk = false;
       updateFilterButtonsUI();
       renderProgramTabs();
       updateProgramView();
-    };
+    }
+
+    function updateHistoryScopeButtonUI() {
+      const { label } = getSchoolYearInfo();
+      if (loadAllHistory) {
+        historyScopeLabel.textContent = `All-Time History • Show ${label} Only`;
+      } else {
+        historyScopeLabel.textContent = `${label} Season • Load All History`;
+      }
+    }
+
+    toggleHistoryScopeBtn.addEventListener("click", async () => {
+      loadAllHistory = !loadAllHistory;
+      toggleHistoryScopeBtn.disabled = true;
+      historyScopeLabel.textContent = "Loading...";
+      try {
+        await loadAttendanceLogsOnly();
+        updateProgramView();
+      } catch (err) {
+        loadAllHistory = !loadAllHistory;
+        alert("Failed switching history scope: " + err.message);
+      } finally {
+        toggleHistoryScopeBtn.disabled = false;
+        updateHistoryScopeButtonUI();
+      }
+    });
 
     function updateProgramView() {
       const currentProgObj = cachedPrograms.find(p => p.code === selectedProgramFilter);
       const progLabel = currentProgObj ? currentProgObj.name : selectedProgramFilter;
 
-      currentSectionTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-400 inline-block"></span> Showing ${progLabel} Records`;
+      currentSectionTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-400 inline-block"></span> Showing ${escapeHtml(progLabel)} Records`;
+      updateHistoryScopeButtonUI();
       
       deleteLogsLabel.textContent = `Delete ${selectedProgramFilter} Logs`;
       deleteStudentsLabel.textContent = `Delete ${selectedProgramFilter} Students`;
@@ -1768,28 +1993,45 @@
       executeDeleteProgramBtn.textContent = "Purging Program...";
 
       try {
+        const ops = [];
+        const deletedStudentIds = new Set();
+        const updatedStudents = [];
+
         const studentsInProg = cachedStudents.filter(s => getStudentPrograms(s).includes(progToDelete));
-        
         for (const s of studentsInProg) {
           const remaining = getStudentPrograms(s).filter(p => p !== progToDelete);
           if (remaining.length === 0) {
-            await deleteDoc(doc(db, "students", s.id));
-            cachedStudents = cachedStudents.filter(st => st.id !== s.id);
+            ops.push(batch => batch.delete(doc(db, "students", s.id)));
+            deletedStudentIds.add(s.id);
           } else {
-            await updateDoc(doc(db, "students", s.id), {
+            ops.push(batch => batch.update(doc(db, "students", s.id), {
               programs: remaining,
               program: remaining[0]
-            });
-            s.programs = remaining;
-            s.program = remaining[0];
+            }));
+            updatedStudents.push({ student: s, remaining });
           }
         }
 
-        const logsToDelete = cachedLogs.filter(l => (l.program || "V5") === progToDelete);
-        await Promise.all(logsToDelete.map(l => deleteDoc(doc(db, "attendance", l.id))));
-        cachedLogs = cachedLogs.filter(l => (l.program || "V5") !== progToDelete);
+        const allLogIds = await fetchAllProgramAttendanceIds(progToDelete);
+        allLogIds.forEach(logId => {
+          ops.push(batch => batch.delete(doc(db, "attendance", logId)));
+        });
 
-        await deleteDoc(doc(db, "programs", progToDelete));
+        const edvanceCleanup = await buildEdvanceCleanupForProgram(progToDelete);
+        ops.push(...edvanceCleanup.ops);
+
+        ops.push(batch => batch.delete(doc(db, "programs", progToDelete)));
+
+        await runChunkedBatch(ops);
+
+        // Apply in-memory updates after atomic batch commits succeed
+        cachedStudents = cachedStudents.filter(st => !deletedStudentIds.has(st.id));
+        updatedStudents.forEach(({ student, remaining }) => {
+          student.programs = remaining;
+          student.program = remaining[0];
+        });
+        cachedLogs = cachedLogs.filter(l => (l.program || "V5") !== progToDelete);
+        edvanceCleanup.removedMapKeys.forEach(k => { delete edvanceStatusMap[k]; });
         cachedPrograms = cachedPrograms.filter(p => p.code !== progToDelete);
         sortProgramsList();
 
@@ -1797,14 +2039,14 @@
         filterOnlyAtRisk = false;
 
         deleteProgramModal.classList.add("hidden");
-        executeDeleteProgramBtn.textContent = "Permanently Delete Program";
-        
         renderProgramTabs();
         renderProgramSelectDropdown();
         updateProgramView();
       } catch (err) {
         alert("Error during program deletion: " + err.message);
+      } finally {
         executeDeleteProgramBtn.textContent = "Permanently Delete Program";
+        executeDeleteProgramBtn.disabled = false;
       }
     });
 
@@ -1812,13 +2054,14 @@
     deleteAllLogsBtn.addEventListener("click", () => {
       manageDropdownMenu.classList.add("hidden");
       const prog = selectedProgramFilter;
+      const safeProg = escapeHtml(prog);
       pendingBulkDeleteType = "logs";
       bulkDeleteTitle.textContent = `Delete All ${prog} Logs?`;
-      bulkDeleteDescription.innerHTML = `You are about to permanently delete all attendance check-in records for <strong>${prog}</strong>.`;
+      bulkDeleteDescription.innerHTML = `You are about to permanently delete all attendance check-in records for <strong>${safeProg}</strong>.`;
       bulkDeleteWarningList.innerHTML = `
         <ul class="list-disc list-inside space-y-1">
-          <li>All daily attendance history for ${prog} will be erased.</li>
-          <li>All Edvance translation checkmark records for ${prog} will be reset.</li>
+          <li>All daily attendance history for ${safeProg} will be erased.</li>
+          <li>All Edvance translation checkmark records for ${safeProg} will be reset.</li>
           <li>Registered student profiles will <strong>not</strong> be removed.</li>
         </ul>
       `;
@@ -1831,14 +2074,15 @@
     deleteAllStudentsBtn.addEventListener("click", () => {
       manageDropdownMenu.classList.add("hidden");
       const prog = selectedProgramFilter;
+      const safeProg = escapeHtml(prog);
       pendingBulkDeleteType = "students";
       bulkDeleteTitle.textContent = `Delete All ${prog} Students?`;
-      bulkDeleteDescription.innerHTML = `You are about to permanently delete student profiles and history for <strong>${prog}</strong>.`;
+      bulkDeleteDescription.innerHTML = `You are about to permanently delete student profiles and history for <strong>${safeProg}</strong>.`;
       bulkDeleteWarningList.innerHTML = `
         <ul class="list-disc list-inside space-y-1">
-          <li>Students enrolled <strong>only</strong> in ${prog} will be permanently deleted.</li>
-          <li>Students enrolled in multiple programs will have ${prog} removed from their profile.</li>
-          <li><strong>ALL</strong> associated check-in logs for ${prog} will be permanently wiped.</li>
+          <li>Students enrolled <strong>only</strong> in ${safeProg} will be permanently deleted.</li>
+          <li>Students enrolled in multiple programs will have ${safeProg} removed from their profile.</li>
+          <li><strong>ALL</strong> associated check-in logs and Edvance checkmarks for ${safeProg} will be permanently wiped.</li>
         </ul>
       `;
       bulkConfirmPhraseInput.value = "";
@@ -1865,32 +2109,54 @@
 
       try {
         if (pendingBulkDeleteType === "logs") {
-          const toDelete = cachedLogs.filter(l => (l.program || "V5") === prog);
-          await Promise.all(toDelete.map(d => deleteDoc(doc(db, "attendance", d.id))));
+          const ops = [];
+          const allLogIds = await fetchAllProgramAttendanceIds(prog);
+          allLogIds.forEach(id => ops.push(batch => batch.delete(doc(db, "attendance", id))));
+
+          const edvanceCleanup = await buildEdvanceCleanupForProgram(prog);
+          ops.push(...edvanceCleanup.ops);
+
+          await runChunkedBatch(ops);
+
           cachedLogs = cachedLogs.filter(l => (l.program || "V5") !== prog);
+          edvanceCleanup.removedMapKeys.forEach(k => { delete edvanceStatusMap[k]; });
           renderDailyLogs();
           renderStudents();
         } else if (pendingBulkDeleteType === "students") {
+          const ops = [];
+          const deletedStudentIds = new Set();
+          const updatedStudents = [];
+
           const studentsInProg = cachedStudents.filter(s => getStudentPrograms(s).includes(prog));
-          
           for (const s of studentsInProg) {
             const remaining = getStudentPrograms(s).filter(p => p !== prog);
             if (remaining.length === 0) {
-              await deleteDoc(doc(db, "students", s.id));
-              cachedStudents = cachedStudents.filter(st => st.id !== s.id);
+              ops.push(batch => batch.delete(doc(db, "students", s.id)));
+              deletedStudentIds.add(s.id);
             } else {
-              await updateDoc(doc(db, "students", s.id), {
+              ops.push(batch => batch.update(doc(db, "students", s.id), {
                 programs: remaining,
                 program: remaining[0]
-              });
-              s.programs = remaining;
-              s.program = remaining[0];
+              }));
+              updatedStudents.push({ student: s, remaining });
             }
           }
 
-          const logsToDelete = cachedLogs.filter(l => (l.program || "V5") === prog);
-          await Promise.all(logsToDelete.map(l => deleteDoc(doc(db, "attendance", l.id))));
+          const allLogIds = await fetchAllProgramAttendanceIds(prog);
+          allLogIds.forEach(id => ops.push(batch => batch.delete(doc(db, "attendance", id))));
+
+          const edvanceCleanup = await buildEdvanceCleanupForProgram(prog);
+          ops.push(...edvanceCleanup.ops);
+
+          await runChunkedBatch(ops);
+
+          cachedStudents = cachedStudents.filter(st => !deletedStudentIds.has(st.id));
+          updatedStudents.forEach(({ student, remaining }) => {
+            student.programs = remaining;
+            student.program = remaining[0];
+          });
           cachedLogs = cachedLogs.filter(l => (l.program || "V5") !== prog);
+          edvanceCleanup.removedMapKeys.forEach(k => { delete edvanceStatusMap[k]; });
 
           renderStudents();
           renderDailyLogs();
@@ -1910,8 +2176,9 @@
     // ================= [JS-SECTION: MERGE STUDENTS WITH LINKED ALIASES] =================
     openMergeModalBtn.addEventListener("click", () => {
       manageDropdownMenu.classList.add("hidden");
-      populateMergeDropdowns();
-      mergeModal.classList.remove("hidden");
+      if (populateMergeDropdowns()) {
+        mergeModal.classList.remove("hidden");
+      }
     });
 
     cancelMergeBtn.addEventListener("click", () => {
@@ -1927,21 +2194,22 @@
       if (sorted.length < 2) {
         alert("At least two registered students are required to perform a merge.");
         mergeModal.classList.add("hidden");
-        return;
+        return false;
       }
 
       const buildOptions = (selectedId) => sorted.map(s => {
         const aliasText = s.altCardIds && s.altCardIds.length ? ` (+${s.altCardIds.length} alias)` : "";
         const progsText = getStudentPrograms(s).join(", ");
         return `
-          <option value="${s.id}" ${s.id === selectedId ? 'selected' : ''}>
-            ${s.name} [${progsText}] (Keycard: ${s.cardId}${aliasText})
+          <option value="${escapeHtml(s.id)}" ${s.id === selectedId ? 'selected' : ''}>
+            ${escapeHtml(s.name)} [${escapeHtml(progsText)}] (Keycard: ${escapeHtml(s.cardId)}${escapeHtml(aliasText)})
           </option>
         `;
       }).join("");
 
       mergePrimarySelect.innerHTML = buildOptions(sorted[0].id);
       mergeSecondarySelect.innerHTML = buildOptions(sorted[1].id);
+      return true;
     }
 
     mergeForm.addEventListener("submit", async (e) => {
@@ -1977,36 +2245,41 @@
         const secondaryCards = [secondary.cardId, ...(secondary.altCardIds || [])];
         const existingAlt = primary.altCardIds || [];
         const combinedAlt = [...new Set([...existingAlt, ...secondaryCards])].filter(c => c !== primary.cardId);
-        
         const combinedPrograms = [...new Set([...getStudentPrograms(primary), ...getStudentPrograms(secondary)])];
-
-        // Combine drafted records
         const combinedDrafts = { ...(primary.lastDrafted || {}), ...(secondary.lastDrafted || {}) };
 
-        await updateDoc(doc(db, "students", primary.id), {
-          altCardIds: combinedAlt,
-          programs: combinedPrograms,
-          program: combinedPrograms[0],
-          lastDrafted: combinedDrafts
-        });
+        const ops = [
+          batch => batch.update(doc(db, "students", primary.id), {
+            altCardIds: combinedAlt,
+            programs: combinedPrograms,
+            program: combinedPrograms[0],
+            lastDrafted: combinedDrafts
+          })
+        ];
+
+        const matchedLogIds = new Set();
+        for (const card of secondaryCards) {
+          const q = query(collection(db, "attendance"), where("cardId", "==", card));
+          const snap = await getDocs(q);
+          snap.docs.forEach(d => {
+            if (!matchedLogIds.has(d.id)) {
+              matchedLogIds.add(d.id);
+              ops.push(batch => batch.update(doc(db, "attendance", d.id), {
+                cardId: primary.cardId,
+                studentName: primary.name
+              }));
+            }
+          });
+        }
+
+        ops.push(batch => batch.delete(doc(db, "students", secondary.id)));
+
+        await runChunkedBatch(ops);
+
         primary.altCardIds = combinedAlt;
         primary.programs = combinedPrograms;
         primary.program = combinedPrograms[0];
         primary.lastDrafted = combinedDrafts;
-
-        for (const card of secondaryCards) {
-          const q = query(collection(db, "attendance"), where("cardId", "==", card));
-          const snap = await getDocs(q);
-
-          if (!snap.empty) {
-            await Promise.all(snap.docs.map(d => updateDoc(doc(db, "attendance", d.id), {
-              cardId: primary.cardId,
-              studentName: primary.name
-            })));
-          }
-        }
-
-        await deleteDoc(doc(db, "students", secondary.id));
 
         cachedLogs.forEach(l => {
           if (secondaryCards.includes(l.cardId)) {
@@ -2075,8 +2348,8 @@
         submitManualEntryBtn.classList.add("opacity-50", "cursor-not-allowed");
       } else {
         manualStudentSelect.innerHTML = eligibleStudents.map(s => `
-          <option value="${s.id}">
-            ${s.name} (Keycard: ${s.cardId})
+          <option value="${escapeHtml(s.id)}">
+            ${escapeHtml(s.name)} (Keycard: ${escapeHtml(s.cardId)})
           </option>
         `).join("");
         manualStudentSelect.classList.remove("hidden");
@@ -2111,7 +2384,7 @@
     });
 
     // ================= [JS-SECTION: EDIT STUDENT PROFILE & PROGRAMS] =================
-    window.editStudent = (id) => {
+    function editStudent(id) {
       const student = cachedStudents.find(s => s.id === id);
       if (!student) return;
 
@@ -2127,7 +2400,7 @@
       setTimeout(() => {
         editFirstNameInput.focus();
       }, 100);
-    };
+    }
 
     cancelEditStudentBtn.addEventListener("click", () => {
       editStudentModal.classList.add("hidden");
@@ -2167,30 +2440,40 @@
       editProgramsError.classList.add("hidden");
 
       const newFullName = `${trimmedFirst} ${trimmedLast}`;
-      const nameChanged = (trimmedFirst !== student.firstName || trimmedLast !== student.lastName);
+      const nameChanged = (newFullName !== student.name || trimmedFirst !== student.firstName || trimmedLast !== student.lastName);
 
       submitEditStudentBtn.disabled = true;
       submitEditStudentBtn.textContent = "Saving...";
 
       try {
-        await updateDoc(doc(db, "students", id), {
-          firstName: trimmedFirst,
-          lastName: trimmedLast,
-          name: newFullName,
-          programs: selectedProgs,
-          program: selectedProgs[0]
-        });
+        const ops = [
+          batch => batch.update(doc(db, "students", id), {
+            firstName: trimmedFirst,
+            lastName: trimmedLast,
+            name: newFullName,
+            programs: selectedProgs,
+            program: selectedProgs[0]
+          })
+        ];
 
+        const allTargetCards = [student.cardId, ...(student.altCardIds || [])];
         if (nameChanged) {
-          const allTargetCards = [student.cardId, ...(student.altCardIds || [])];
+          const updatedLogIds = new Set();
           for (const card of allTargetCards) {
             const q = query(collection(db, "attendance"), where("cardId", "==", card));
             const snap = await getDocs(q);
-            if (!snap.empty) {
-              await Promise.all(snap.docs.map(d => updateDoc(doc(db, "attendance", d.id), { studentName: newFullName })));
-            }
+            snap.docs.forEach(d => {
+              if (!updatedLogIds.has(d.id)) {
+                updatedLogIds.add(d.id);
+                ops.push(batch => batch.update(doc(db, "attendance", d.id), { studentName: newFullName }));
+              }
+            });
           }
+        }
 
+        await runChunkedBatch(ops);
+
+        if (nameChanged) {
           cachedLogs.forEach(l => {
             if (allTargetCards.includes(l.cardId)) {
               l.studentName = newFullName;
@@ -2217,7 +2500,7 @@
       }
     });
 
-    // ================= [JS-SECTION: DASHBOARD TAB SWITCHING] =================
+    // ================= [JS-SECTION: DASHBOARD TAB SWITCHING & DATA LOADING] =================
     tabLogsBtn.addEventListener("click", () => {
       tabLogsBtn.className = "bg-indigo-600 px-4 py-2 rounded-lg text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition";
       tabStudentsBtn.className = "bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-bold text-slate-300 transition";
@@ -2236,11 +2519,26 @@
       logsSection.classList.add("hidden");
     });
 
+    async function loadAttendanceLogsOnly() {
+      let logsQuery;
+      if (loadAllHistory) {
+        logsQuery = query(collection(db, "attendance"), orderBy("timestamp", "desc"));
+      } else {
+        const { startDate } = getSchoolYearInfo();
+        logsQuery = query(
+          collection(db, "attendance"),
+          where("timestamp", ">=", startDate),
+          orderBy("timestamp", "desc")
+        );
+      }
+      const logsSnap = await getDocs(logsQuery);
+      cachedLogs = logsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      sortCachedLogsInPlace();
+    }
+
     async function loadAdminData() {
       await loadPrograms();
-
-      const logsSnap = await getDocs(query(collection(db, "attendance"), orderBy("timestamp", "desc")));
-      cachedLogs = logsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      await loadAttendanceLogsOnly();
 
       const syncSnap = await getDocs(collection(db, "edvance_sync"));
       edvanceStatusMap = {};
@@ -2283,6 +2581,7 @@
     function formatDateDisplay(dateStr) {
       try {
         const [year, month, day] = dateStr.split("-").map(Number);
+        if (!year || !month || !day) return dateStr;
         const d = new Date(year, month - 1, day);
         return d.toLocaleDateString("en-CA", {
           weekday: "long",
@@ -2299,6 +2598,7 @@
       if (!dateStr) return "Never";
       try {
         const [year, month, day] = dateStr.split("-").map(Number);
+        if (!year || !month || !day) return dateStr;
         const d = new Date(year, month - 1, day);
         return d.toLocaleDateString("en-CA", { month: "short", day: "numeric" });
       } catch (e) {
@@ -2318,10 +2618,14 @@
 
     // ================= [JS-SECTION: DAILY ATTENDANCE LOGS RENDERING & EDVANCE SYNC] =================
     function renderDailyLogs() {
+      dailyTapsLookup.clear();
+      dailyLogsDeleteLookup.clear();
+
       const currentLogs = cachedLogs.filter(log => (log.program || "V5") === selectedProgramFilter);
 
       if (currentLogs.length === 0) {
-        logsSection.innerHTML = `<div class="p-8 text-center bg-slate-800/80 rounded-2xl text-slate-400 border border-slate-700/80">No ${selectedProgramFilter} attendance logs found.</div>`;
+        const scopeHint = loadAllHistory ? "" : " in the current school year";
+        logsSection.innerHTML = `<div class="p-8 text-center bg-slate-800/80 rounded-2xl text-slate-400 border border-slate-700/80">No ${escapeHtml(selectedProgramFilter)} attendance logs found${scopeHint}.</div>`;
         return;
       }
 
@@ -2334,11 +2638,13 @@
 
       const sortedDates = Object.keys(groupedByDate).sort((a, b) => b.localeCompare(a));
       let html = "";
+      let lookupCounter = 0;
 
       sortedDates.forEach(dateKey => {
         const dayLogs = groupedByDate[dateKey];
         const syncKey = `${dateKey}_${selectedProgramFilter}`;
         const isSynced = edvanceStatusMap[syncKey] === true;
+        const formattedDate = formatDateDisplay(dateKey);
 
         const studentMap = {};
         dayLogs.forEach(log => {
@@ -2347,15 +2653,15 @@
           
           if (!studentMap[key]) {
             studentMap[key] = {
-              studentName: log.studentName,
-              cardId: log.cardId,
+              studentName: log.studentName || "Unknown Student",
+              cardId: log.cardId || "",
               program: log.program || "V5",
-              taps: [{ time: log.localTime, type: entryType }],
+              taps: [{ time: log.localTime || "", type: entryType }],
               hasManual: entryType === "manual",
               logIds: [log.id]
             };
           } else {
-            studentMap[key].taps.push({ time: log.localTime, type: entryType });
+            studentMap[key].taps.push({ time: log.localTime || "", type: entryType });
             if (entryType === "manual") studentMap[key].hasManual = true;
             studentMap[key].logIds.push(log.id);
           }
@@ -2370,8 +2676,17 @@
         });
 
         const rowsHtml = aggregatedStudents.map(student => {
-          const escapedTaps = JSON.stringify(student.taps).replace(/"/g, '&quot;');
-          const escapedName = student.studentName.replace(/'/g, "\\'");
+          const lookupKey = `row_${++lookupCounter}`;
+          dailyTapsLookup.set(lookupKey, {
+            studentName: student.studentName,
+            dateDisplay: formattedDate,
+            taps: student.taps
+          });
+          dailyLogsDeleteLookup.set(lookupKey, {
+            studentName: student.studentName,
+            logIds: student.logIds
+          });
+
           const tapCount = student.taps.length;
           const tapLabel = tapCount === 1 ? "1 tap" : `${tapCount} taps`;
           const hoverTooltipText = `Tapped: ` + student.taps.map(t => `${t.time}${t.type === 'manual' ? ' (Manual)' : ''}`).join(", ");
@@ -2388,8 +2703,9 @@
           const pillHtml = `
             <div class="inline-flex items-center gap-2">
               <button type="button" 
-                onclick="window.showDailyTaps('${escapedName}', '${formatDateDisplay(dateKey)}', ${escapedTaps})"
-                title="${hoverTooltipText}"
+                data-action="show-daily-taps"
+                data-lookup-key="${lookupKey}"
+                title="${escapeHtml(hoverTooltipText)}"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-500/40 transition active:scale-95 whitespace-nowrap cursor-pointer shadow-sm">
                 <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"/>
@@ -2401,15 +2717,15 @@
             </div>
           `;
 
-          const escapedLogIds = JSON.stringify(student.logIds).replace(/"/g, '&quot;');
-
           return `
             <tr class="hover:bg-slate-750/70 transition-colors">
-              <td class="p-3.5 font-semibold text-white whitespace-nowrap">${student.studentName}</td>
-              <td class="p-3.5 font-mono text-slate-400 whitespace-nowrap">${student.cardId}</td>
+              <td class="p-3.5 font-semibold text-white whitespace-nowrap">${escapeHtml(student.studentName)}</td>
+              <td class="p-3.5 font-mono text-slate-400 whitespace-nowrap">${escapeHtml(student.cardId)}</td>
               <td class="p-3.5 whitespace-nowrap">${pillHtml}</td>
               <td class="p-3.5 text-right whitespace-nowrap">
-                <button onclick="window.deleteDailyStudentLogs('${escapedLogIds}')" 
+                <button type="button"
+                  data-action="delete-daily-logs"
+                  data-lookup-key="${lookupKey}"
                   class="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 transition inline-flex items-center justify-center align-middle" 
                   title="Delete check-in records">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2434,16 +2750,17 @@
                 <div class="p-1.5 bg-indigo-600/20 text-indigo-400 rounded-lg">
                   <i data-lucide="calendar" class="w-4 h-4"></i>
                 </div>
-                <h3 class="font-bold text-base text-white tracking-wide">${formatDateDisplay(dateKey)}</h3>
+                <h3 class="font-bold text-base text-white tracking-wide">${escapeHtml(formattedDate)}</h3>
                 <span class="text-xs bg-slate-750 text-slate-200 px-2.5 py-0.5 rounded-full font-mono font-semibold">
-                  ${aggregatedStudents.length} ${aggregatedStudents.length === 1 ? 'student' : 'students'} (${selectedProgramFilter})
+                  ${aggregatedStudents.length} ${aggregatedStudents.length === 1 ? 'student' : 'students'} (${escapeHtml(selectedProgramFilter)})
                 </span>
               </div>
 
               <label class="flex items-center gap-2 cursor-pointer bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-slate-500 transition select-none">
                 <input 
                   type="checkbox" 
-                  onchange="window.toggleEdvanceSync('${syncKey}', this.checked)"
+                  data-action="toggle-edvance-sync"
+                  data-sync-key="${escapeHtml(syncKey)}"
                   ${isSynced ? "checked" : ""}
                   class="w-4 h-4 rounded text-indigo-600 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer"
                 />
@@ -2476,7 +2793,33 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    window.toggleEdvanceSync = async (syncKey, isChecked) => {
+    logsSection.addEventListener("click", (e) => {
+      const tapsBtn = e.target.closest('[data-action="show-daily-taps"]');
+      if (tapsBtn) {
+        const entry = dailyTapsLookup.get(tapsBtn.dataset.lookupKey);
+        if (entry) {
+          showDailyTaps(entry.studentName, entry.dateDisplay, entry.taps);
+        }
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-action="delete-daily-logs"]');
+      if (deleteBtn) {
+        const entry = dailyLogsDeleteLookup.get(deleteBtn.dataset.lookupKey);
+        if (entry) {
+          deleteDailyStudentLogs(entry.studentName, entry.logIds);
+        }
+      }
+    });
+
+    logsSection.addEventListener("change", (e) => {
+      const checkbox = e.target.closest('input[data-action="toggle-edvance-sync"]');
+      if (checkbox && checkbox.dataset.syncKey) {
+        toggleEdvanceSync(checkbox.dataset.syncKey, checkbox.checked);
+      }
+    });
+
+    async function toggleEdvanceSync(syncKey, isChecked) {
       edvanceStatusMap[syncKey] = isChecked;
       renderDailyLogs();
 
@@ -2493,21 +2836,24 @@
       } catch (err) {
         console.error("Error saving Edvance sync state:", err);
       }
-    };
+    }
 
-    window.deleteDailyStudentLogs = async (logIdsJson) => {
-      const logIds = JSON.parse(logIdsJson);
-      if (!confirm(`Delete this student's attendance records (${logIds.length} entry/entries) for this day?`)) return;
+    async function deleteDailyStudentLogs(studentName, logIds) {
+      if (!logIds || logIds.length === 0) return;
+      if (!confirm(`Delete ${studentName}'s attendance records (${logIds.length} entry/entries) for this day?`)) return;
 
       try {
-        await Promise.all(logIds.map(id => deleteDoc(doc(db, "attendance", id))));
-        cachedLogs = cachedLogs.filter(l => !logIds.includes(l.id));
+        const ops = logIds.map(id => batch => batch.delete(doc(db, "attendance", id)));
+        await runChunkedBatch(ops);
+
+        const deletedSet = new Set(logIds);
+        cachedLogs = cachedLogs.filter(l => !deletedSet.has(l.id));
         renderDailyLogs();
         renderStudents();
       } catch (err) {
         alert("Error deleting attendance: " + err.message);
       }
-    };
+    }
 
     // ================= [JS-SECTION: REGISTERED STUDENTS & AT-RISK MONITORING] =================
     function getDistinctLabDates(program) {
@@ -2522,7 +2868,12 @@
     function calculateStudentMissedSessions(student, distinctDates) {
       const cardIds = [student.cardId, ...(student.altCardIds || [])];
       const studentLogs = cachedLogs.filter(l => cardIds.includes(l.cardId) && (l.program || "V5") === selectedProgramFilter);
-      if (studentLogs.length === 0) {
+
+      const attendedDatesSorted = [...new Set(
+        studentLogs.map(l => l.localDate).filter(Boolean)
+      )].sort((a, b) => b.localeCompare(a));
+
+      if (attendedDatesSorted.length === 0) {
         return {
           missed: distinctDates.length,
           lastDate: null,
@@ -2531,23 +2882,23 @@
         };
       }
       
-      const lastDate = studentLogs[0].localDate;
+      const lastDate = attendedDatesSorted[0];
       const missed = distinctDates.filter(d => d > lastDate).length;
-      const attendedUniqueDates = new Set(studentLogs.map(l => l.localDate)).size;
 
       return {
         missed: missed,
         lastDate: lastDate,
-        totalAttendedDates: attendedUniqueDates,
+        totalAttendedDates: attendedDatesSorted.length,
         neverAttended: false
       };
     }
 
     function renderStudents() {
       const distinctDates = getDistinctLabDates(selectedProgramFilter);
-      sessionStatsText.textContent = `${distinctDates.length} distinct lab session${distinctDates.length === 1 ? '' : 's'} recorded to date`;
+      const scopeSuffix = loadAllHistory ? "all-time" : "this school year";
+      sessionStatsText.textContent = `${distinctDates.length} distinct lab session${distinctDates.length === 1 ? '' : 's'} recorded (${scopeSuffix})`;
 
-      let programStudents = cachedStudents
+      const programStudents = cachedStudents
         .filter(s => getStudentPrograms(s).includes(selectedProgramFilter))
         .map(s => {
           const stats = calculateStudentMissedSessions(s, distinctDates);
@@ -2561,7 +2912,6 @@
           return getFirstName(a.name).localeCompare(getFirstName(b.name));
         });
 
-      // Updated At-Risk cutoff: 6 or more missed lab meetings
       const atRiskStudents = programStudents.filter(s => s.stats.missed >= 6 && distinctDates.length >= 6);
       
       if (atRiskStudents.length > 0) {
@@ -2574,37 +2924,34 @@
         atRiskCountBadge.classList.add("hidden");
       }
 
-      let displayedStudents = programStudents;
-      if (filterOnlyAtRisk) {
-        displayedStudents = atRiskStudents;
-      }
+      const displayedStudents = filterOnlyAtRisk ? atRiskStudents : programStudents;
 
       if (displayedStudents.length === 0) {
         const msg = filterOnlyAtRisk 
           ? `No at-risk students found in ${selectedProgramFilter}! Everyone is keeping up.` 
           : `No registered ${selectedProgramFilter} students.`;
-        studentsTableBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">${msg}</td></tr>`;
+        studentsTableBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">${escapeHtml(msg)}</td></tr>`;
         return;
       }
 
       studentsTableBody.innerHTML = displayedStudents.map(s => {
         const stats = s.stats;
         const enrolled = getStudentPrograms(s);
+        const safeId = escapeHtml(s.id);
 
         const progBadgesHtml = enrolled.map(p => `
           <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${getProgramBadgeClass(p)} ${p === selectedProgramFilter ? 'ring-1 ring-white/50' : 'opacity-80'}">
-            ${p}
+            ${escapeHtml(p)}
           </span>
         `).join("");
 
         const aliasCount = (s.altCardIds && s.altCardIds.length) ? s.altCardIds.length : 0;
         const aliasTagHtml = aliasCount > 0 
-          ? `<span class="block text-[11px] text-indigo-400 font-sans mt-0.5" title="Aliases: ${s.altCardIds.join(', ')}">
+          ? `<span class="block text-[11px] text-indigo-400 font-sans mt-0.5" title="Aliases: ${escapeHtml(s.altCardIds.join(', '))}">
                +${aliasCount} linked alias${aliasCount === 1 ? '' : 'es'}
              </span>` 
           : "";
 
-        // Cumulative Attendance Rate Display (Option A Stacked Layout)
         const totalHeld = distinctDates.length;
         const attendedCount = stats.totalAttendedDates;
         const ratePct = totalHeld > 0 ? Math.round((attendedCount / totalHeld) * 100) : 0;
@@ -2622,22 +2969,20 @@
           `;
         }
 
-        // Check if student meets the 6+ consecutive missed meetings threshold
         const isAtRisk = (stats.missed >= 6 && distinctDates.length >= 6);
 
-        // Fetch draft history timestamp for current program
         const draftsMap = (typeof s.lastDrafted === 'object' && s.lastDrafted !== null) 
           ? s.lastDrafted 
           : (typeof s.lastDrafted === 'string' ? { [selectedProgramFilter]: s.lastDrafted } : {});
         const lastDraftDate = draftsMap[selectedProgramFilter];
         
         const lastDraftNoticeHtml = lastDraftDate 
-          ? `<span class="text-[10px] text-slate-400 font-mono block mt-0.5" title="Draft created on ${lastDraftDate}">Drafted: ${formatDateShort(lastDraftDate)}</span>` 
+          ? `<span class="text-[10px] text-slate-400 font-mono block mt-0.5" title="Draft created on ${escapeHtml(lastDraftDate)}">Drafted: ${escapeHtml(formatDateShort(lastDraftDate))}</span>` 
           : "";
 
         const draftBtnHtml = isAtRisk
           ? `<div class="inline-flex flex-col items-end align-middle mr-2">
-               <button id="draftBtn_${s.id}" onclick="window.createGmailDraft('${s.id}')"
+               <button type="button" data-action="create-gmail-draft" data-student-id="${safeId}"
                  class="bg-rose-950/80 hover:bg-rose-900 border border-rose-700/80 text-rose-300 px-2.5 py-1 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1 shadow-sm"
                  title="${lastDraftDate ? 'Draft new follow-up email in Gmail' : 'Create warning draft in Gmail'}">
                  <i data-lucide="mail-warning" class="w-3.5 h-3.5 text-rose-400"></i>
@@ -2650,9 +2995,9 @@
         return `
           <tr class="hover:bg-slate-750/70 transition-colors">
             <td class="p-3.5">
-              <button onclick="window.viewStudentHistory('${s.id}')" 
+              <button type="button" data-action="view-history" data-student-id="${safeId}"
                 class="font-semibold text-white hover:text-indigo-400 flex items-center gap-2 group transition text-left">
-                <span>${s.name}</span>
+                <span>${escapeHtml(s.name)}</span>
                 <i data-lucide="history" class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition"></i>
               </button>
             </td>
@@ -2662,16 +3007,16 @@
               </div>
             </td>
             <td class="p-3.5 font-mono text-slate-400">
-              <span>${s.cardId}</span>
+              <span>${escapeHtml(s.cardId)}</span>
               ${aliasTagHtml}
             </td>
             <td class="p-3.5">${attendanceRateHtml}</td>
             <td class="p-3.5 text-right whitespace-nowrap">
               ${draftBtnHtml}
-              <button onclick="window.editStudent('${s.id}')" class="text-blue-400 hover:text-blue-300 font-semibold mr-3 transition">
+              <button type="button" data-action="edit-student" data-student-id="${safeId}" class="text-blue-400 hover:text-blue-300 font-semibold mr-3 transition">
                 Edit
               </button>
-              <button onclick="window.deleteStudent('${s.id}')" 
+              <button type="button" data-action="delete-student" data-student-id="${safeId}"
                 class="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 transition inline-flex items-center justify-center align-middle" 
                 title="Delete student">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2688,6 +3033,28 @@
       }).join("");
       if (window.lucide) lucide.createIcons();
     }
+
+    studentsTableBody.addEventListener("click", (e) => {
+      const actionEl = e.target.closest("[data-action]");
+      if (!actionEl) return;
+      const studentId = actionEl.dataset.studentId;
+      if (!studentId) return;
+
+      switch (actionEl.dataset.action) {
+        case "view-history":
+          viewStudentHistory(studentId);
+          break;
+        case "create-gmail-draft":
+          createGmailDraft(studentId, actionEl);
+          break;
+        case "edit-student":
+          editStudent(studentId);
+          break;
+        case "delete-student":
+          deleteStudent(studentId);
+          break;
+      }
+    });
 
     // Filter Toggle Controls
     filterAllStudentsBtn.addEventListener("click", () => {
@@ -2719,7 +3086,7 @@
     }
 
     // ================= [JS-SECTION: STUDENT ATTENDANCE HISTORY (SEPARATED BY PROGRAM & SOURCE)] =================
-    window.viewStudentHistory = (studentIdentifier) => {
+    function viewStudentHistory(studentIdentifier) {
       const studentObj = cachedStudents.find(s => 
         s.id === studentIdentifier || 
         s.cardId === studentIdentifier || 
@@ -2747,11 +3114,11 @@
 
       historyStudentName.textContent = studentObj.name;
       historyProgramBadges.innerHTML = enrolled.map(p => `
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getProgramBadgeClass(p)}">${p}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getProgramBadgeClass(p)}">${escapeHtml(p)}</span>
       `).join(" ");
 
       if (studentObj.altCardIds && studentObj.altCardIds.length > 0) {
-        historyCardId.innerHTML = `${studentObj.cardId} <span class="text-xs text-indigo-400 font-sans ml-1 font-normal">(Aliases: ${studentObj.altCardIds.join(", ")})</span>`;
+        historyCardId.innerHTML = `${escapeHtml(studentObj.cardId)} <span class="text-xs text-indigo-400 font-sans ml-1 font-normal">(Aliases: ${escapeHtml(studentObj.altCardIds.join(", "))})</span>`;
       } else {
         historyCardId.textContent = studentObj.cardId;
       }
@@ -2768,12 +3135,12 @@
       renderHistorySections(allRelevantPrograms, studentLogs);
       historyModal.classList.remove("hidden");
       if (window.lucide) lucide.createIcons();
-    };
+    }
 
     function renderHistoryProgramTabs(programsList, studentLogs) {
       const allCount = studentLogs.length;
       let tabsHtml = `
-        <button type="button" onclick="window.switchHistoryTab('ALL')" 
+        <button type="button" data-action="switch-history-tab" data-tab="ALL"
           class="px-3 py-1 rounded-lg font-bold transition whitespace-nowrap ${
             activeHistoryTab === 'ALL' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }">
@@ -2784,12 +3151,13 @@
       programsList.forEach(pCode => {
         const pCount = studentLogs.filter(l => (l.program || "V5") === pCode).length;
         const isActive = activeHistoryTab === pCode;
+        const safeCode = escapeHtml(pCode);
         tabsHtml += `
-          <button type="button" onclick="window.switchHistoryTab('${pCode}')" 
+          <button type="button" data-action="switch-history-tab" data-tab="${safeCode}"
             class="px-3 py-1 rounded-lg font-bold transition whitespace-nowrap ${
               isActive ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }">
-            ${pCode} (${pCount})
+            ${safeCode} (${pCount})
           </button>
         `;
       });
@@ -2797,18 +3165,33 @@
       historyProgramTabs.innerHTML = tabsHtml;
     }
 
-    window.switchHistoryTab = (tab) => {
+    historyProgramTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="switch-history-tab"]');
+      if (btn && btn.dataset.tab) {
+        switchHistoryTab(btn.dataset.tab);
+      }
+    });
+
+    function switchHistoryTab(tab) {
       activeHistoryTab = tab;
       if (!activeHistoryStudent) return;
       const allCards = [activeHistoryStudent.cardId, ...(activeHistoryStudent.altCardIds || [])];
       const studentLogs = cachedLogs.filter(l => allCards.includes(l.cardId));
       const enrolled = getStudentPrograms(activeHistoryStudent);
       const allRelevantPrograms = [...new Set([...enrolled, ...studentLogs.map(l => l.program || "V5")])];
+      allRelevantPrograms.sort((a, b) => {
+        const iA = PINNED_PROGRAM_ORDER.indexOf(a);
+        const iB = PINNED_PROGRAM_ORDER.indexOf(b);
+        if (iA !== -1 && iB !== -1) return iA - iB;
+        if (iA !== -1) return -1;
+        if (iB !== -1) return 1;
+        return a.localeCompare(b);
+      });
 
       renderHistoryProgramTabs(allRelevantPrograms, studentLogs);
       renderHistorySections(allRelevantPrograms, studentLogs);
       if (window.lucide) lucide.createIcons();
-    };
+    }
 
     function renderHistorySections(programsList, studentLogs) {
       const targetPrograms = activeHistoryTab === "ALL" ? programsList : [activeHistoryTab];
@@ -2836,7 +3219,7 @@
         pLogs.forEach(l => {
           const d = l.localDate || "Unknown Date";
           if (!dateGroups[d]) dateGroups[d] = [];
-          dateGroups[d].push({ time: l.localTime, type: l.entryType || "card" });
+          dateGroups[d].push({ time: l.localTime || "", type: l.entryType || "card" });
         });
 
         const sortedDates = Object.keys(dateGroups).sort((a, b) => b.localeCompare(a));
@@ -2851,15 +3234,14 @@
 
         html += `
           <div class="bg-slate-850 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm">
-            <!-- Program Header -->
             <div class="bg-slate-750/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80">
               <div class="flex items-center gap-2.5">
-                <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${getProgramBadgeClass(pCode)}">${pCode}</span>
-                <span class="font-bold text-white text-sm">${progName}</span>
+                <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${getProgramBadgeClass(pCode)}">${escapeHtml(pCode)}</span>
+                <span class="font-bold text-white text-sm">${escapeHtml(progName)}</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-xs text-indigo-300 font-semibold bg-indigo-950/60 border border-indigo-700/50 px-2 py-0.5 rounded-md">
-                  ${rateNote}
+                  ${escapeHtml(rateNote)}
                 </span>
                 <span class="text-xs text-slate-400 font-mono">
                   ${pLogs.length} tap${pLogs.length === 1 ? '' : 's'}
@@ -2867,33 +3249,31 @@
               </div>
             </div>
 
-            <!-- Program Logs List -->
             <div class="p-3 divide-y divide-slate-750/60 max-h-64 overflow-y-auto">
         `;
 
         if (sortedDates.length === 0) {
           html += `
             <div class="py-4 text-center text-xs text-slate-500 italic">
-              No check-ins logged for ${progName} yet.
+              No check-ins logged for ${escapeHtml(progName)} yet.
             </div>
           `;
         } else {
           sortedDates.forEach(dateKey => {
             const taps = dateGroups[dateKey];
             const hasManual = taps.some(t => t.type === "manual");
-
             const timeText = taps.map(t => `${t.time}${t.type === 'manual' ? ' (Manual)' : ''}`).join(", ");
 
             html += `
               <div class="py-2.5 flex items-center justify-between text-xs">
                 <div>
                   <div class="flex items-center gap-2">
-                    <p class="font-bold text-slate-200">${formatDateDisplay(dateKey)}</p>
+                    <p class="font-bold text-slate-200">${escapeHtml(formatDateDisplay(dateKey))}</p>
                     ${hasManual ? `
                       <span class="text-[10px] font-extrabold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Manual</span>
                     ` : ''}
                   </div>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${timeText}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(timeText)}</p>
                 </div>
                 <span class="px-2 py-0.5 bg-slate-750 text-indigo-300 rounded-md font-mono border border-slate-700">
                   ${taps.length} tap${taps.length === 1 ? '' : 's'}
@@ -2924,7 +3304,7 @@
     });
 
     // ================= [JS-SECTION: DELETE SINGLE STUDENT PROFILE] =================
-    window.deleteStudent = async (id) => {
+    async function deleteStudent(id) {
       const student = cachedStudents.find(s => s.id === id);
       const studentName = student ? student.name : "this student";
       const cardId = student ? student.cardId : null;
@@ -2932,37 +3312,35 @@
       if (!confirm(`Delete profile for "${studentName}" AND all of their attendance records across all dates? This cannot be undone.`)) return;
 
       try {
-        await deleteDoc(doc(db, "students", id));
-        cachedStudents = cachedStudents.filter(s => s.id !== id);
+        const studentDocIds = new Set([id]);
+        const attendanceDocIds = new Set();
+        const allTargetCards = cardId ? [cardId, ...(student.altCardIds || [])] : [];
 
-        if (cardId) {
-          const allTargetCards = [cardId, ...(student.altCardIds || [])];
+        for (const c of allTargetCards) {
+          const dupSnap = await getDocs(query(collection(db, "students"), where("cardId", "==", c)));
+          dupSnap.docs.forEach(d => studentDocIds.add(d.id));
 
-          for (const c of allTargetCards) {
-            const dupQuery = query(collection(db, "students"), where("cardId", "==", c));
-            const dupSnap = await getDocs(dupQuery);
-            if (!dupSnap.empty) {
-              await Promise.all(dupSnap.docs.map(d => deleteDoc(doc(db, "students", d.id))));
-              cachedStudents = cachedStudents.filter(s => s.cardId !== c);
-            }
-
-            const q = query(collection(db, "attendance"), where("cardId", "==", c));
-            const snap = await getDocs(q);
-            if (!snap.empty) {
-              await Promise.all(snap.docs.map(d => deleteDoc(doc(db, "attendance", d.id))));
-            }
-            cachedLogs = cachedLogs.filter(l => l.cardId !== c);
-          }
+          const logSnap = await getDocs(query(collection(db, "attendance"), where("cardId", "==", c)));
+          logSnap.docs.forEach(d => attendanceDocIds.add(d.id));
         }
+
+        const ops = [];
+        studentDocIds.forEach(sId => ops.push(batch => batch.delete(doc(db, "students", sId))));
+        attendanceDocIds.forEach(lId => ops.push(batch => batch.delete(doc(db, "attendance", lId))));
+
+        await runChunkedBatch(ops);
+
+        cachedStudents = cachedStudents.filter(s => !studentDocIds.has(s.id) && !allTargetCards.includes(s.cardId));
+        cachedLogs = cachedLogs.filter(l => !attendanceDocIds.has(l.id) && !allTargetCards.includes(l.cardId));
 
         renderStudents();
         renderDailyLogs();
       } catch (err) {
         alert("Error deleting student and attendance logs: " + err.message);
       }
-    };
+    }
 
-    // ================= [JS-SECTION: GMAIL DRAFT GENERATION (RFC 2822)] =================
+    // ================= [JS-SECTION: GMAIL DRAFT GENERATION (RFC 2822 + AUTO RE-AUTH)] =================
     function base64EncodeUnicode(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = "";
@@ -2980,96 +3358,114 @@
     }
 
     async function fetchUserGmailSignature(token) {
+      const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/settings/sendAs", {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+
+      if (response.status === 401) {
+        const authErr = new Error("Gmail session expired");
+        authErr.status = 401;
+        throw authErr;
+      }
+      if (!response.ok) return "";
+
+      const data = await response.json();
+      const primaryAlias = data.sendAs?.find(a => a.isPrimary) || data.sendAs?.[0];
+      return primaryAlias?.signature || "";
+    }
+
+    async function postGmailDraftWithToken(token, subject, firstName, prog, lastAttendedText) {
+      let userSignatureHtml = "";
       try {
-        const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/settings/sendAs", {
-          headers: {
-            "Authorization": `Bearer ${token}`
-          }
-        });
+        userSignatureHtml = await fetchUserGmailSignature(token);
+      } catch (sigErr) {
+        if (sigErr.status === 401) throw sigErr;
+        console.warn("Could not retrieve Gmail signature:", sigErr);
+      }
 
-        if (!response.ok) return "";
+      const htmlBody = `
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+          <p>Hi ${escapeHtml(firstName)},</p>
 
-        const data = await response.json();
-        const primaryAlias = data.sendAs?.find(a => a.isPrimary) || data.sendAs?.[0];
-        return primaryAlias?.signature || "";
-      } catch (err) {
-        console.warn("Could not retrieve Gmail signature:", err);
-        return "";
+          <p>I wanted to reach out for a quick check-in regarding your attendance in the Innovation Lab for VEX Robotics ${escapeHtml(prog)}.</p>
+
+          <p>Our attendance records indicate that you haven't been meeting the 2-hour weekly commitment, which is a requirement for all members to remain active on the team. Your last recorded attendance date is ${escapeHtml(lastAttendedText)}. Your teammates rely on your regular presence to keep builds, coding, and team deadlines on track.</p>
+
+          <p>If you are running into any scheduling conflicts or workload hurdles, just reply to this email or drop by to chat so we can help you work it out! If your priorities have changed and you can no longer be a part of the VEX team, just let us know!</p>
+          <br>
+          ${userSignatureHtml ? `<div class="gmail_signature">${userSignatureHtml}</div>` : ""}
+        </div>
+      `.trim();
+
+      const b64Subject = base64EncodeUnicode(subject);
+      const rfcMessage = `Content-Type: text/html; charset="UTF-8"\r\nMIME-Version: 1.0\r\nSubject: =?UTF-8?B?${b64Subject}?=\r\n\r\n${htmlBody}`;
+      const rawBase64Url = base64UrlEncode(rfcMessage);
+
+      const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: { raw: rawBase64Url }
+        })
+      });
+
+      if (response.status === 401) {
+        const authErr = new Error("Gmail authorization token expired");
+        authErr.status = 401;
+        throw authErr;
+      }
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${response.status}`);
       }
     }
     
-    window.createGmailDraft = async (studentId) => {
-      const btn = document.getElementById(`draftBtn_${studentId}`);
+    async function createGmailDraft(studentId, btn) {
       const student = cachedStudents.find(s => s.id === studentId);
       if (!student) return;
 
-      if (!currentGoogleAccessToken) {
-        alert("Gmail authorization is missing. Please sign out and sign back in with your HTS Google account.");
-        return;
-      }
+      const prog = selectedProgramFilter;
+      const existingDrafts = (typeof student.lastDrafted === 'object' && student.lastDrafted !== null) 
+        ? student.lastDrafted 
+        : (typeof student.lastDrafted === 'string' ? { [prog]: student.lastDrafted } : {});
+      const hadPriorDraft = Boolean(existingDrafts[prog]);
 
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = `<span class="animate-spin inline-block mr-1">⏳</span> Creating...`;
       }
 
-      const prog = selectedProgramFilter;
       const firstName = student.firstName || (student.name ? student.name.split(" ")[0] : student.name);
-
-      const distinctDates = getDistinctLabDates(selectedProgramFilter);
+      const distinctDates = getDistinctLabDates(prog);
       const stats = calculateStudentMissedSessions(student, distinctDates);
       const lastAttendedText = stats.neverAttended || !stats.lastDate
         ? "never recorded this season"
         : formatDateDisplay(stats.lastDate);
-
       const subject = `Checking In: Innovation Lab & VEX Robotics ${prog}`;
 
       try {
-        // 1. Fetch user signature from Gmail settings API
-        const userSignatureHtml = await fetchUserGmailSignature(currentGoogleAccessToken);
+        // Proactively refresh inside the click gesture if token is missing or >50 min old
+        let token = await ensureGoogleAccessToken(false);
 
-        // 2. Build HTML formatted body matching requested template
-        const htmlBody = `
-          <div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
-            <p>Hi ${firstName},</p>
-
-            <p>I wanted to reach out for a quick check-in regarding your attendance in the Innovation Lab for VEX Robotics ${prog}.</p>
-
-            <p>Our attendance records indicate that you haven't been meeting the 2-hour weekly commitment, which is a requirement for all members to remain active on the team. Your last recorded attendance date is ${lastAttendedText}. Your teammates rely on your regular presence to keep builds, coding, and team deadlines on track.</p>
-
-            <p>If you are running into any scheduling conflicts or workload hurdles, just reply to this email or drop by to chat so we can help you work it out! If your priorities have changed and you can no longer be a part of the VEX team, just let us know!</p>
-            <br>
-            ${userSignatureHtml ? `<div class="gmail_signature">${userSignatureHtml}</div>` : ""}
-          </div>
-        `.trim();
-
-        // 3. Construct RFC 2822 MIME message
-        const b64Subject = base64EncodeUnicode(subject);
-        const rfcMessage = `Content-Type: text/html; charset="UTF-8"\r\nMIME-Version: 1.0\r\nSubject: =?UTF-8?B?${b64Subject}?=\r\n\r\n${htmlBody}`;
-        const rawBase64Url = base64UrlEncode(rfcMessage);
-
-        // 4. Create the draft in Gmail
-        const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts", {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${currentGoogleAccessToken}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: { raw: rawBase64Url }
-          })
-        });
-
-        if (!response.ok) {
-          const errData = await response.json().catch(() => ({}));
-          throw new Error(errData.error?.message || `HTTP ${response.status}`);
+        try {
+          await postGmailDraftWithToken(token, subject, firstName, prog, lastAttendedText);
+        } catch (apiErr) {
+          if (apiErr.status === 401) {
+            // Token expired server-side: re-authenticate and retry once automatically
+            token = await ensureGoogleAccessToken(true);
+            await postGmailDraftWithToken(token, subject, firstName, prog, lastAttendedText);
+          } else {
+            throw apiErr;
+          }
         }
 
-        // 5. Update Firestore with the draft creation timestamp for this program
         const today = new Date().toLocaleDateString('en-CA');
-        const existingDrafts = (typeof student.lastDrafted === 'object' && student.lastDrafted !== null) 
-          ? student.lastDrafted 
-          : {};
         const newDrafts = { ...existingDrafts, [prog]: today };
 
         await updateDoc(doc(db, "students", student.id), {
@@ -3077,32 +3473,33 @@
         });
         student.lastDrafted = newDrafts;
 
-        // 6. Update Button UI
         if (btn) {
           const container = btn.closest(".inline-flex");
           const targetElement = container || btn;
           targetElement.outerHTML = `
             <div class="inline-flex flex-col items-end align-middle mr-2">
-              <a href="https://mail.google.com/mail/#drafts" target="_blank"
+              <a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener noreferrer"
                 class="bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/80 text-emerald-300 px-2.5 py-1 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1 shadow-sm"
                 title="Open Drafts folder in Gmail">
                 <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Open Draft ↗
               </a>
-              <span class="text-[10px] text-emerald-400 font-mono mt-0.5">Drafted: ${formatDateShort(today)}</span>
+              <span class="text-[10px] text-emerald-400 font-mono mt-0.5">Drafted: ${escapeHtml(formatDateShort(today))}</span>
             </div>
           `;
           if (window.lucide) lucide.createIcons();
         }
       } catch (err) {
         console.error("Draft creation error:", err);
-        alert(`Failed to create Gmail draft: ${err.message}`);
+        if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+          alert(`Failed to create Gmail draft: ${err.message}`);
+        }
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = `<i data-lucide="mail-warning" class="w-3.5 h-3.5 text-rose-400"></i> Draft Email`;
+          btn.innerHTML = `<i data-lucide="mail-warning" class="w-3.5 h-3.5 text-rose-400"></i> <span>${hadPriorDraft ? 'Re-draft' : 'Draft Email'}</span>`;
           if (window.lucide) lucide.createIcons();
         }
       }
-    };
+    }
   </script>
 </body>
 </html>
