@@ -73,6 +73,66 @@
     .animate-reader-pulse {
       animation: readerPulse 3.2s ease-out infinite;
     }
+
+    /* Kiosk-Only Festive Christmas Animations */
+    @keyframes kioskSnowfall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(18px, 48vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(-14px, 105vh, 0) rotate(360deg);
+      }
+    }
+
+    @keyframes bulbTwinkleWarm {
+      0%, 100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px currentColor);
+      }
+      50% {
+        opacity: 0.45;
+        filter: drop-shadow(0 0 2px currentColor);
+      }
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+      }
+      50% {
+        transform: scale(1.14);
+        filter: drop-shadow(0 0 14px rgba(253, 224, 71, 1));
+      }
+    }
+
+    .kiosk-snowflake {
+      position: absolute;
+      top: -2rem;
+      color: rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      user-select: none;
+      animation-name: kioskSnowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .christmas-bulb-a {
+      animation: bulbTwinkleWarm 2.2s ease-in-out infinite;
+    }
+
+    .christmas-bulb-b {
+      animation: bulbTwinkleWarm 2.2s ease-in-out 1.1s infinite;
+    }
+
+    .animate-star-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 2.6s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans select-none relative">
@@ -105,84 +165,258 @@
   </header>
 
   <!-- ================= [SECTION: KIOSK SCANNER VIEW] ================= -->
-  <main id="kioskView" class="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto w-full">
-    <!-- Confirmation Banner -->
-    <div id="statusBanner" class="hidden w-full mb-6 p-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-xl transition-all">
-      <i id="bannerIcon" data-lucide="check-circle" class="w-6 h-6"></i>
-      <span id="bannerText"></span>
+  <main id="kioskView" class="flex-1 flex flex-col items-center justify-center p-6 text-center w-full relative overflow-hidden">
+
+    <!-- Festive Kiosk-Only Hanging String Lights -->
+    <div class="absolute top-0 inset-x-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 1200 56" preserveAspectRatio="xMidYMin slice" class="w-full h-12 sm:h-14 overflow-visible">
+        <!-- Draped Wire Swags -->
+        <path d="M-20,2 Q75,30 150,6 Q225,30 300,6 Q375,30 450,6 Q525,30 600,6 Q675,30 750,6 Q825,30 900,6 Q975,30 1050,6 Q1125,30 1220,2"
+          fill="none" stroke="#1e293b" stroke-width="3" />
+        <!-- Bulbs along the wire -->
+        <g transform="translate(75, 18)" class="text-rose-500 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(150, 6)" class="text-emerald-400 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(225, 18)" class="text-amber-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(300, 6)" class="text-sky-400 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(375, 18)" class="text-rose-500 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(450, 6)" class="text-emerald-400 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(525, 18)" class="text-amber-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(600, 6)" class="text-rose-500 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(675, 18)" class="text-sky-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(750, 6)" class="text-emerald-400 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(825, 18)" class="text-amber-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(900, 6)" class="text-rose-500 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(975, 18)" class="text-emerald-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(1050, 6)" class="text-sky-400 christmas-bulb-b">
+          <rect x="-3" y="-3" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="8" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+        <g transform="translate(1125, 18)" class="text-amber-400 christmas-bulb-a">
+          <rect x="-3" y="-4" width="6" height="5" rx="1" fill="#475569" />
+          <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="currentColor" />
+        </g>
+      </svg>
     </div>
 
-    <!-- Scanner Target Display -->
-    <div class="w-full bg-gradient-to-b from-slate-800/95 via-slate-800/90 to-indigo-950/30 border border-indigo-500/35 rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-6 shadow-[0_0_80px_-15px_rgba(99,102,241,0.3)] relative overflow-hidden backdrop-blur">
-      
-      <!-- Top Color Accent Bar -->
-      <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blue-500 via-indigo-400 to-amber-400"></div>
+    <!-- Festive Kiosk-Only Falling Snowflakes Layer -->
+    <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <span class="kiosk-snowflake text-xs" style="left: 4%; animation-duration: 11s; animation-delay: -2s; opacity: 0.55;">❄</span>
+      <span class="kiosk-snowflake text-lg" style="left: 10%; animation-duration: 14s; animation-delay: -7s; opacity: 0.7;">❅</span>
+      <span class="kiosk-snowflake text-[10px]" style="left: 16%; animation-duration: 9s; animation-delay: -4s; opacity: 0.45;">•</span>
+      <span class="kiosk-snowflake text-sm" style="left: 23%; animation-duration: 13s; animation-delay: -9s; opacity: 0.6;">❄</span>
+      <span class="kiosk-snowflake text-base" style="left: 30%; animation-duration: 10s; animation-delay: -1s; opacity: 0.5;">❆</span>
+      <span class="kiosk-snowflake text-xs" style="left: 38%; animation-duration: 15s; animation-delay: -11s; opacity: 0.45;">❄</span>
+      <span class="kiosk-snowflake text-sm" style="left: 46%; animation-duration: 12s; animation-delay: -5s; opacity: 0.55;">❅</span>
+      <span class="kiosk-snowflake text-[11px]" style="left: 54%; animation-duration: 9.5s; animation-delay: -8s; opacity: 0.4;">•</span>
+      <span class="kiosk-snowflake text-base" style="left: 62%; animation-duration: 13.5s; animation-delay: -3s; opacity: 0.65;">❄</span>
+      <span class="kiosk-snowflake text-xs" style="left: 70%; animation-duration: 10.5s; animation-delay: -6s; opacity: 0.5;">❆</span>
+      <span class="kiosk-snowflake text-lg" style="left: 77%; animation-duration: 14.5s; animation-delay: -12s; opacity: 0.65;">❅</span>
+      <span class="kiosk-snowflake text-xs" style="left: 84%; animation-duration: 11.5s; animation-delay: -2.5s; opacity: 0.5;">❄</span>
+      <span class="kiosk-snowflake text-sm" style="left: 91%; animation-duration: 12.5s; animation-delay: -7.5s; opacity: 0.6;">❆</span>
+      <span class="kiosk-snowflake text-[10px]" style="left: 96%; animation-duration: 9s; animation-delay: -4.5s; opacity: 0.45;">•</span>
+    </div>
 
-      <!-- Live Active Pill Badge -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 tracking-wider uppercase shadow-inner">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-        </span>
-        Scanner Active • Ready to Check In
+    <!-- Festive Kiosk-Only Snowy Hills & Decorated Christmas Trees -->
+    <div class="absolute bottom-0 inset-x-0 pointer-events-none z-0 flex items-end justify-between px-4 lg:px-14 overflow-hidden" aria-hidden="true">
+      <!-- Soft Bottom Snowdrift -->
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-12 sm:h-16 opacity-25">
+        <path d="M0,50 Q360,5 720,45 T1440,35 L1440,90 L0,90 Z" fill="#e2e8f0" />
+        <path d="M0,65 Q420,30 840,62 T1440,55 L1440,90 L0,90 Z" fill="#f8fafc" />
+      </svg>
+
+      <!-- Left Christmas Tree (Desktop) -->
+      <svg viewBox="0 0 160 220" class="hidden md:block w-28 lg:w-36 h-auto relative z-10 -mb-2 opacity-90 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]">
+        <rect x="70" y="182" width="20" height="28" rx="3" fill="#78350f" />
+        <polygon points="80,28 28,100 132,100" fill="#065f46" />
+        <polygon points="80,68 18,145 142,145" fill="#047857" />
+        <polygon points="80,108 10,188 150,188" fill="#059669" />
+        <!-- Tinsel Garlands -->
+        <path d="M46,88 Q80,104 114,84" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <path d="M34,132 Q80,152 126,128" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <path d="M24,174 Q80,196 136,168" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <!-- Glowing Ornaments -->
+        <circle cx="62" cy="78" r="4.5" fill="#ef4444" class="christmas-bulb-a text-rose-500" />
+        <circle cx="98" cy="118" r="5" fill="#38bdf8" class="christmas-bulb-b text-sky-400" />
+        <circle cx="52" cy="126" r="4.5" fill="#fbbf24" class="christmas-bulb-a text-amber-400" />
+        <circle cx="112" cy="162" r="5" fill="#ef4444" class="christmas-bulb-b text-rose-500" />
+        <circle cx="68" cy="168" r="4.5" fill="#fde047" class="christmas-bulb-a text-yellow-300" />
+        <circle cx="40" cy="165" r="4.5" fill="#38bdf8" class="christmas-bulb-b text-sky-400" />
+        <!-- Tree Topper Star -->
+        <polygon points="80,6 85,18 98,19 88,27 91,40 80,33 69,40 72,27 62,19 75,18" fill="#fbbf24" class="animate-star-pulse" />
+      </svg>
+
+      <!-- Right Christmas Tree (Desktop) -->
+      <svg viewBox="0 0 160 220" class="hidden md:block w-28 lg:w-36 h-auto relative z-10 -mb-2 opacity-90 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]">
+        <rect x="70" y="182" width="20" height="28" rx="3" fill="#78350f" />
+        <polygon points="80,28 28,100 132,100" fill="#065f46" />
+        <polygon points="80,68 18,145 142,145" fill="#047857" />
+        <polygon points="80,108 10,188 150,188" fill="#059669" />
+        <!-- Tinsel Garlands -->
+        <path d="M46,84 Q80,104 114,88" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <path d="M34,128 Q80,152 126,132" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <path d="M24,168 Q80,196 136,174" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85" />
+        <!-- Glowing Ornaments -->
+        <circle cx="96" cy="80" r="4.5" fill="#fbbf24" class="christmas-bulb-b text-amber-400" />
+        <circle cx="58" cy="118" r="5" fill="#ef4444" class="christmas-bulb-a text-rose-500" />
+        <circle cx="106" cy="128" r="4.5" fill="#38bdf8" class="christmas-bulb-b text-sky-400" />
+        <circle cx="46" cy="162" r="5" fill="#fde047" class="christmas-bulb-a text-yellow-300" />
+        <circle cx="92" cy="168" r="4.5" fill="#ef4444" class="christmas-bulb-b text-rose-500" />
+        <circle cx="120" cy="164" r="4.5" fill="#38bdf8" class="christmas-bulb-a text-sky-400" />
+        <!-- Tree Topper Star -->
+        <polygon points="80,6 85,18 98,19 88,27 91,40 80,33 69,40 72,27 62,19 75,18" fill="#fbbf24" class="animate-star-pulse" />
+      </svg>
+    </div>
+
+    <!-- Centered Kiosk Content Wrapper -->
+    <div class="max-w-2xl mx-auto w-full relative z-10 flex flex-col items-center">
+      <!-- Confirmation Banner -->
+      <div id="statusBanner" class="hidden w-full mb-6 p-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-xl transition-all">
+        <i id="bannerIcon" data-lucide="check-circle" class="w-6 h-6"></i>
+        <span id="bannerText"></span>
       </div>
 
-      <!-- Keycard Area with Attached Lanyard -->
-      <div id="scannerIconCircle" class="relative flex flex-col items-center justify-center cursor-pointer select-none pt-10 pb-4 group" title="Click or press Alt+T to test keycard scan">
+      <!-- Scanner Target Display -->
+      <div class="w-full bg-gradient-to-b from-slate-800/95 via-slate-800/90 to-indigo-950/35 border border-emerald-500/35 rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-6 shadow-[0_0_80px_-15px_rgba(16,185,129,0.28)] relative overflow-hidden backdrop-blur">
         
-        <!-- Animated Keycard + Lanyard Wrapper -->
-        <div class="animate-keycard-tap relative flex flex-col items-center group-hover:scale-105 transition-transform">
+        <!-- Festive Holiday Top Color Accent Bar -->
+        <div class="absolute top-0 inset-x-0 h-2.5 bg-[repeating-linear-gradient(45deg,#dc2626,#dc2626_14px,#f8fafc_14px,#f8fafc_24px,#059669_24px,#059669_38px,#fbbf24_38px,#fbbf24_46px)]"></div>
+
+        <!-- Corner Holly Sprig (Top-Left) -->
+        <svg viewBox="0 0 64 64" class="w-11 h-11 absolute top-4 left-4 pointer-events-none opacity-95 drop-shadow" aria-hidden="true">
+          <path d="M18,22 C28,10 44,12 52,24 C42,26 36,32 30,36 C24,30 20,26 18,22 Z" fill="#15803d" stroke="#14532d" stroke-width="2" stroke-linejoin="round" />
+          <path d="M22,18 C10,28 12,44 24,52 C26,42 32,36 36,30 C30,24 26,20 22,18 Z" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="24" cy="24" r="5.5" fill="#dc2626" />
+          <circle cx="17" cy="28" r="5" fill="#ef4444" />
+          <circle cx="28" cy="17" r="5" fill="#b91c1c" />
+          <circle cx="22.5" cy="22.5" r="1.5" fill="#fecaca" />
+        </svg>
+
+        <!-- Corner Holly Sprig (Top-Right) -->
+        <svg viewBox="0 0 64 64" class="w-11 h-11 absolute top-4 right-4 pointer-events-none opacity-95 drop-shadow scale-x-[-1]" aria-hidden="true">
+          <path d="M18,22 C28,10 44,12 52,24 C42,26 36,32 30,36 C24,30 20,26 18,22 Z" fill="#15803d" stroke="#14532d" stroke-width="2" stroke-linejoin="round" />
+          <path d="M22,18 C10,28 12,44 24,52 C26,42 32,36 36,30 C30,24 26,20 22,18 Z" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="24" cy="24" r="5.5" fill="#dc2626" />
+          <circle cx="17" cy="28" r="5" fill="#ef4444" />
+          <circle cx="28" cy="17" r="5" fill="#b91c1c" />
+          <circle cx="22.5" cy="22.5" r="1.5" fill="#fecaca" />
+        </svg>
+
+        <!-- Live Active Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-500/40 tracking-wider uppercase shadow-inner mt-1">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          Scanner Active • Ready to Check In 🎄
+        </div>
+
+        <!-- Keycard Area with Attached Lanyard -->
+        <div id="scannerIconCircle" class="relative flex flex-col items-center justify-center cursor-pointer select-none pt-10 pb-4 group" title="Click or press Alt+T to test keycard scan">
           
-          <!-- Plain Fabric Lanyard Strap -->
-          <div class="absolute -top-11 z-0 flex flex-col items-center">
-            <div class="w-7 h-10 bg-gradient-to-b from-slate-900 via-indigo-950 to-indigo-900 border-x border-indigo-500/30 shadow-md"></div>
-            <div class="w-4 h-3 bg-gradient-to-r from-slate-400 via-slate-200 to-slate-400 rounded-sm shadow-sm -mt-0.5 border border-slate-500"></div>
-            <div class="w-3 h-3 rounded-full border-2 border-slate-300 -mt-1 bg-transparent"></div>
-          </div>
-
-          <!-- Portrait Student Keycard -->
-          <div class="relative w-48 sm:w-52 h-72 sm:h-76 rounded-2xl bg-gradient-to-b from-slate-900 via-slate-950 to-indigo-950 p-4 shadow-2xl shadow-indigo-500/40 border-2 border-indigo-400/40 flex flex-col justify-between items-center text-center z-10 overflow-hidden">
+          <!-- Animated Keycard + Lanyard Wrapper -->
+          <div class="animate-keycard-tap relative flex flex-col items-center group-hover:scale-105 transition-transform">
             
-            <!-- Keycard Punch Slot -->
-            <div class="w-8 h-2 rounded-full bg-slate-950 border border-slate-700/80 shadow-inner mb-1"></div>
+            <!-- Festive Santa Hat Perched on Keycard Corner -->
+            <svg viewBox="0 0 90 75" class="w-16 h-14 absolute -top-6 -right-7 z-20 pointer-events-none rotate-12 drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]" aria-hidden="true">
+              <!-- Red Hat Body -->
+              <path d="M12,46 C18,16 46,6 74,26 C64,29 58,36 62,44 L12,46 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2" stroke-linejoin="round" />
+              <!-- Fluffy White Trim -->
+              <rect x="6" y="40" width="54" height="14" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+              <!-- Fluffy White Pom-Pom -->
+              <circle cx="74" cy="28" r="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+            </svg>
 
-            <!-- Header Titles -->
-            <div>
-              <h3 class="text-sm sm:text-base font-black tracking-wider text-white uppercase leading-none">HTS HAWKS</h3>
-              <p class="text-[9px] font-bold text-amber-400 tracking-widest uppercase mt-1">INNOVATION LAB</p>
+            <!-- Plain Fabric Lanyard Strap -->
+            <div class="absolute -top-11 z-0 flex flex-col items-center">
+              <div class="w-7 h-10 bg-gradient-to-b from-rose-900 via-red-800 to-emerald-900 border-x border-amber-400/30 shadow-md"></div>
+              <div class="w-4 h-3 bg-gradient-to-r from-slate-400 via-slate-200 to-slate-400 rounded-sm shadow-sm -mt-0.5 border border-slate-500"></div>
+              <div class="w-3 h-3 rounded-full border-2 border-slate-300 -mt-1 bg-transparent"></div>
             </div>
 
-            <!-- Official HTS Hawk Logo -->
-            <div class="w-36 h-28 flex items-center justify-center my-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-              <svg viewBox="0 0 530 359" class="w-full h-full object-contain overflow-visible" xmlns="http://www.w3.org/2000/svg">
-                <path d="M470 55 C420 10 320 20 260 50 C210 75 160 115 125 165 C105 195 80 230 55 260 C40 280 45 305 60 315 C75 325 105 315 130 290 C155 265 180 250 200 250 C185 270 170 300 160 325 C155 340 165 355 180 355 C205 355 240 330 265 300 C320 280 380 260 450 240 C490 225 525 195 530 160 C530 140 500 135 480 145 C450 160 420 180 395 195 C410 160 440 120 470 85 C485 70 485 60 470 55 Z" fill="#64748b" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
-                <path d="M455 68 C405 28 315 35 260 62 C215 85 170 125 138 172 C115 205 92 238 68 266 C56 282 62 298 75 302 C90 306 115 292 138 272 C165 248 188 238 206 238 C192 258 178 286 170 308 C166 320 174 332 186 332 C206 332 235 312 256 286 C310 266 368 248 435 228 C472 215 502 188 506 158 C506 142 482 140 464 148 C436 162 408 180 385 192 C402 158 430 120 455 88 C465 76 465 70 455 68 Z" fill="#172554"/>
-                <path d="M435 90 C370 70 290 85 240 115 C195 140 160 175 140 215 C165 175 220 135 290 120 C345 108 400 112 435 90 Z" fill="#dc2626"/>
-                <path d="M430 185 C370 205 300 230 250 255 C225 268 205 272 195 272 C215 262 250 245 295 228 C345 210 395 195 430 185 Z" fill="#dc2626"/>
-                <path d="M140 215 C115 240 90 270 70 295 C82 298 102 288 122 270 C145 250 168 242 185 242 C165 248 145 268 135 285 C145 250 175 230 200 225 C180 220 160 218 140 215 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>
-                <path d="M175 290 C185 305 200 310 215 305 C205 295 195 285 185 275 C180 280 178 285 175 290 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
-                <polygon points="160,200 190,175 205,205 175,208" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-              </svg>
-            </div>
+            <!-- Portrait Student Keycard -->
+            <div class="relative w-48 sm:w-52 h-72 sm:h-76 rounded-2xl bg-gradient-to-b from-slate-900 via-slate-950 to-indigo-950 p-4 shadow-2xl shadow-indigo-500/40 border-2 border-indigo-400/40 flex flex-col justify-between items-center text-center z-10 overflow-hidden">
+              
+              <!-- Keycard Punch Slot -->
+              <div class="w-8 h-2 rounded-full bg-slate-950 border border-slate-700/80 shadow-inner mb-1"></div>
 
-            <!-- Designation Text -->
-            <div class="w-full border-t border-slate-800/80 pt-2.5 pb-1">
-              <p class="text-xs font-black tracking-widest text-slate-100 uppercase">Student Keycard</p>
-              <p class="text-[9px] font-mono text-indigo-300/80 font-bold tracking-wider mt-0.5">TAP TO SIGN IN</p>
+              <!-- Header Titles -->
+              <div>
+                <h3 class="text-sm sm:text-base font-black tracking-wider text-white uppercase leading-none">HTS HAWKS</h3>
+                <p class="text-[9px] font-bold text-amber-400 tracking-widest uppercase mt-1">INNOVATION LAB</p>
+              </div>
+
+              <!-- Official HTS Hawk Logo -->
+              <div class="w-36 h-28 flex items-center justify-center my-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                <svg viewBox="0 0 530 359" class="w-full h-full object-contain overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M470 55 C420 10 320 20 260 50 C210 75 160 115 125 165 C105 195 80 230 55 260 C40 280 45 305 60 315 C75 325 105 315 130 290 C155 265 180 250 200 250 C185 270 170 300 160 325 C155 340 165 355 180 355 C205 355 240 330 265 300 C320 280 380 260 450 240 C490 225 525 195 530 160 C530 140 500 135 480 145 C450 160 420 180 395 195 C410 160 440 120 470 85 C485 70 485 60 470 55 Z" fill="#64748b" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+                  <path d="M455 68 C405 28 315 35 260 62 C215 85 170 125 138 172 C115 205 92 238 68 266 C56 282 62 298 75 302 C90 306 115 292 138 272 C165 248 188 238 206 238 C192 258 178 286 170 308 C166 320 174 332 186 332 C206 332 235 312 256 286 C310 266 368 248 435 228 C472 215 502 188 506 158 C506 142 482 140 464 148 C436 162 408 180 385 192 C402 158 430 120 455 88 C465 76 465 70 455 68 Z" fill="#172554"/>
+                  <path d="M435 90 C370 70 290 85 240 115 C195 140 160 175 140 215 C165 175 220 135 290 120 C345 108 400 112 435 90 Z" fill="#dc2626"/>
+                  <path d="M430 185 C370 205 300 230 250 255 C225 268 205 272 195 272 C215 262 250 245 295 228 C345 210 395 195 430 185 Z" fill="#dc2626"/>
+                  <path d="M140 215 C115 240 90 270 70 295 C82 298 102 288 122 270 C145 250 168 242 185 242 C165 248 145 268 135 285 C145 250 175 230 200 225 C180 220 160 218 140 215 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>
+                  <path d="M175 290 C185 305 200 310 215 305 C205 295 195 285 185 275 C180 280 178 285 175 290 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
+                  <polygon points="160,200 190,175 205,205 175,208" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Designation Text -->
+              <div class="w-full border-t border-slate-800/80 pt-2.5 pb-1">
+                <p class="text-xs font-black tracking-widest text-slate-100 uppercase">Student Keycard</p>
+                <p class="text-[9px] font-mono text-indigo-300/80 font-bold tracking-wider mt-0.5">TAP TO SIGN IN</p>
+              </div>
             </div>
+          </div>
+
+          <!-- Glowing Tap Sensor Base Platform -->
+          <div class="relative mt-2 w-64 h-8 flex items-center justify-center">
+            <div class="w-48 h-3.5 rounded-full bg-emerald-500/30 border border-emerald-400/50 blur-[1px]"></div>
+            <div class="animate-reader-pulse absolute w-60 h-7 rounded-full border-2 border-rose-400/70 pointer-events-none"></div>
           </div>
         </div>
 
-        <!-- Glowing Tap Sensor Base Platform -->
-        <div class="relative mt-2 w-64 h-8 flex items-center justify-center">
-          <div class="w-48 h-3.5 rounded-full bg-indigo-500/30 border border-indigo-400/50 blur-[1px]"></div>
-          <div class="animate-reader-pulse absolute w-60 h-7 rounded-full border-2 border-indigo-400/70 pointer-events-none"></div>
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-2">Tap Student Keycard</h2>
+          <p class="text-slate-300 text-sm sm:text-base font-medium">Hold your keycard against the reader to sign in.</p>
+          <p class="text-xs font-bold tracking-widest uppercase text-amber-300/90 mt-3">✨ Happy Holidays from the Innovation Lab ✨</p>
         </div>
-      </div>
-
-      <div>
-        <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-2">Tap Student Keycard</h2>
-        <p class="text-slate-300 text-sm sm:text-base font-medium">Hold your keycard against the reader to sign in.</p>
       </div>
     </div>
   </main>
