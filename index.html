@@ -333,13 +333,12 @@
             <tr>
               <th class="p-3.5">Student Name (Last, First)</th>
               <th class="p-3.5">Enrolled Program(s)</th>
-              <th class="p-3.5">Assigned Keycard ID</th>
               <th class="p-3.5">Attendance Rate</th>
               <th class="p-3.5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody id="studentsTableBody" class="divide-y divide-slate-700/80">
-            <tr><td colspan="5" class="p-4 text-center text-slate-400">Loading students...</td></tr>
+            <tr><td colspan="4" class="p-4 text-center text-slate-400">Loading students...</td></tr>
           </tbody>
         </table>
       </div>
@@ -349,10 +348,11 @@
   <!-- ================= [SECTION: MODAL - DAILY TAPS BREAKDOWN] ================= -->
   <div id="dailyTapsModal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
     <div class="bg-slate-800 rounded-2xl max-w-sm w-full p-6 border border-slate-700 shadow-2xl flex flex-col">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-3">
+      <div class="flex items-start justify-between border-b border-slate-700 pb-3 mb-3">
         <div>
           <h3 id="dailyTapsStudentName" class="text-lg font-bold text-white">Student Name</h3>
           <p id="dailyTapsDate" class="text-xs text-slate-400">Date</p>
+          <p class="text-xs text-slate-400 mt-1">Keycard ID: <strong id="dailyTapsCardId" class="font-mono text-indigo-300"></strong></p>
         </div>
         <button id="closeDailyTapsBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -385,6 +385,11 @@
 
       <form id="editStudentForm" class="flex flex-col gap-4">
         <input type="hidden" id="editStudentId" />
+
+        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-400 font-semibold">Assigned Keycard ID:</span>
+          <div id="editStudentCardInfo"></div>
+        </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
@@ -434,7 +439,7 @@
       <form id="mergeForm" class="flex flex-col gap-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">
-            1. Primary Student Profile <span class="text-emerald-400 font-normal">(Keep as main profile &amp; primary ID)</span>
+1. Primary Student Profile <span class="text-emerald-400 font-normal">(Keep as main profile &amp; primary ID)</span>
           </label>
           <select id="mergePrimarySelect" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white font-semibold text-sm">
           </select>
@@ -442,7 +447,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">
-            2. Secondary Profile to Merge <span class="text-indigo-400 font-normal">(Keycard becomes an alias; attendance merged)</span>
+2. Secondary Profile to Merge <span class="text-indigo-400 font-normal">(Keycard becomes an alias; attendance merged)</span>
           </label>
           <select id="mergeSecondarySelect" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 focus:outline-none focus:border-indigo-500 text-white font-semibold text-sm">
           </select>
@@ -493,7 +498,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="scan" class="w-4 h-4 text-indigo-400"></i>
-            1. Kiosk Mode &amp; Multi-Program Keycard Scanning
+1. Kiosk Mode &amp; Multi-Program Keycard Scanning
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Automatic Keycard Reader:</strong> Plug in any USB keycard scanner. Tapping a student keycard registers their check-in.</li>
@@ -510,7 +515,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="user-check" class="w-4 h-4 text-indigo-400"></i>
-            2. Manual Check-In &amp; Audit Trail Tagging
+2. Manual Check-In &amp; Audit Trail Tagging
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li>When a student forgets their keycard, click <strong>Manual Check-In</strong> on the Admin Dashboard.</li>
@@ -523,7 +528,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-400"></i>
-            3. Dynamic Multi-Program Management &amp; Multi-Enrollment
+3. Dynamic Multi-Program Management &amp; Multi-Enrollment
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Organized Program Ordering:</strong> Program tabs appear in the consistent order of <strong>V5 &rarr; IQ &rarr; SRP &rarr; SRE</strong>, followed chronologically by any new programs added.</li>
@@ -536,7 +541,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="git-merge" class="w-4 h-4 text-indigo-400"></i>
-            4. Merge Duplicate Keycards (Linked Aliases)
+4. Merge Duplicate Keycards (Linked Aliases)
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li>If a student has been issued multiple keycards, click <strong>Manage ▾</strong> &gt; <strong>Merge Duplicate Keycards</strong>.</li>
@@ -549,7 +554,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="calendar" class="w-4 h-4 text-blue-400"></i>
-            5. Attendance Records, School-Year Scope &amp; Edvance Translation
+5. Attendance Records, School-Year Scope &amp; Edvance Translation
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>School-Year Scope:</strong> By default, the Admin Dashboard loads records from the current school year (August 1 onward) for fast loading. Click the school-year button next to the section title anytime to toggle all-time history.</li>
@@ -562,7 +567,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="history" class="w-4 h-4 text-purple-400"></i>
-            6. Student Attendance History Separated by Program
+6. Student Attendance History Separated by Program
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Alphabetical Sorting:</strong> Registered students are sorted alphabetically by last name, then first name.</li>
@@ -574,7 +579,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
-            7. Inactivity &amp; At-Risk Tracking (6+ Lab Sessions)
+7. Inactivity &amp; At-Risk Tracking (6+ Lab Sessions)
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Distinct Lab Meetings:</strong> Counts unique dates students actually attended lab sessions for each program, skipping holidays, exams, and cancellations.</li>
@@ -588,7 +593,7 @@
         <section class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-2">
             <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
-            8. Admin Access &amp; Safeguards
+8. Admin Access &amp; Safeguards
           </h3>
           <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300">
             <li><strong>Google SSO &amp; Faculty Whitelist:</strong> Only verified faculty Google accounts from the approved HTS whitelist can access administrative features.</li>
@@ -1734,9 +1739,21 @@
     });
 
     // ================= [JS-SECTION: DAILY TAPS BREAKDOWN MODAL] =================
-    function showDailyTaps(studentName, dateStr, taps) {
+    function showDailyTaps(studentName, dateStr, taps, cardId = "") {
       dailyTapsStudentName.textContent = studentName;
       dailyTapsDate.textContent = dateStr;
+
+      const dailyTapsCardEl = document.getElementById("dailyTapsCardId");
+      if (dailyTapsCardEl) {
+        const matchedStudent = cachedStudents.find(s =>
+          s.cardId === cardId || (s.altCardIds && s.altCardIds.includes(cardId))
+        );
+        const primaryCard = matchedStudent ? matchedStudent.cardId : cardId;
+        const aliasText = (matchedStudent?.altCardIds?.length)
+          ? ` (+${matchedStudent.altCardIds.length} alias${matchedStudent.altCardIds.length === 1 ? "" : "es"}: ${matchedStudent.altCardIds.join(", ")})`
+          : "";
+        dailyTapsCardEl.textContent = primaryCard ? `${primaryCard}${aliasText}` : "N/A";
+      }
       
       dailyTapsList.innerHTML = taps.map((t, idx) => {
         const isManual = (t.type === "manual");
@@ -2393,6 +2410,14 @@
       editLastNameInput.value = student.lastName || (student.name ? student.name.split(" ").slice(1).join(" ") : "");
       editProgramsError.classList.add("hidden");
 
+      const cardInfoEl = document.getElementById("editStudentCardInfo");
+      if (cardInfoEl) {
+        const aliasHtml = (student.altCardIds && student.altCardIds.length > 0)
+          ? `<span class="text-[11px] text-indigo-400 font-sans ml-1.5">(Aliases: ${escapeHtml(student.altCardIds.join(", "))})</span>`
+          : "";
+        cardInfoEl.innerHTML = `<span class="font-mono font-bold text-indigo-300">${escapeHtml(student.cardId || "N/A")}</span>${aliasHtml}`;
+      }
+
       const studentPrograms = getStudentPrograms(student);
       renderProgramCheckboxes(editProgramsContainer, "editStudentProgramCheckbox", studentPrograms);
 
@@ -2679,6 +2704,7 @@
           const lookupKey = `row_${++lookupCounter}`;
           dailyTapsLookup.set(lookupKey, {
             studentName: student.studentName,
+            cardId: student.cardId,
             dateDisplay: formattedDate,
             taps: student.taps
           });
@@ -2719,8 +2745,16 @@
 
           return `
             <tr class="hover:bg-slate-750/70 transition-colors">
-              <td class="p-3.5 font-semibold text-white whitespace-nowrap">${escapeHtml(student.studentName)}</td>
-              <td class="p-3.5 font-mono text-slate-400 whitespace-nowrap">${escapeHtml(student.cardId)}</td>
+              <td class="p-3.5 whitespace-nowrap">
+                <button type="button"
+                  data-action="view-log-student-history"
+                  data-lookup-key="${lookupKey}"
+                  title="View student history & keycard ID"
+                  class="font-semibold text-white hover:text-indigo-400 flex items-center gap-2 group transition text-left">
+                  <span>${escapeHtml(student.studentName)}</span>
+                  <i data-lucide="history" class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition"></i>
+                </button>
+              </td>
               <td class="p-3.5 whitespace-nowrap">${pillHtml}</td>
               <td class="p-3.5 text-right whitespace-nowrap">
                 <button type="button"
@@ -2775,7 +2809,6 @@
                 <thead class="bg-slate-750 text-slate-300">
                   <tr>
                     <th class="p-3.5">Student Name (Last, First)</th>
-                    <th class="p-3.5">Keycard ID</th>
                     <th class="p-3.5">Check-in Taps</th>
                     <th class="p-3.5 text-right">Actions</th>
                   </tr>
@@ -2794,11 +2827,27 @@
     }
 
     logsSection.addEventListener("click", (e) => {
+      const historyBtn = e.target.closest('[data-action="view-log-student-history"]');
+      if (historyBtn) {
+        const entry = dailyTapsLookup.get(historyBtn.dataset.lookupKey);
+        if (entry) {
+          const matched = cachedStudents.find(s =>
+            s.cardId === entry.cardId || (s.altCardIds && s.altCardIds.includes(entry.cardId))
+          );
+          if (matched) {
+            viewStudentHistory(matched.id);
+          } else {
+            showDailyTaps(entry.studentName, entry.dateDisplay, entry.taps, entry.cardId);
+          }
+        }
+        return;
+      }
+
       const tapsBtn = e.target.closest('[data-action="show-daily-taps"]');
       if (tapsBtn) {
         const entry = dailyTapsLookup.get(tapsBtn.dataset.lookupKey);
         if (entry) {
-          showDailyTaps(entry.studentName, entry.dateDisplay, entry.taps);
+          showDailyTaps(entry.studentName, entry.dateDisplay, entry.taps, entry.cardId);
         }
         return;
       }
@@ -2930,7 +2979,7 @@
         const msg = filterOnlyAtRisk 
           ? `No at-risk students found in ${selectedProgramFilter}! Everyone is keeping up.` 
           : `No registered ${selectedProgramFilter} students.`;
-        studentsTableBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">${escapeHtml(msg)}</td></tr>`;
+        studentsTableBody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 font-medium">${escapeHtml(msg)}</td></tr>`;
         return;
       }
 
@@ -2944,13 +2993,6 @@
             ${escapeHtml(p)}
           </span>
         `).join("");
-
-        const aliasCount = (s.altCardIds && s.altCardIds.length) ? s.altCardIds.length : 0;
-        const aliasTagHtml = aliasCount > 0 
-          ? `<span class="block text-[11px] text-indigo-400 font-sans mt-0.5" title="Aliases: ${escapeHtml(s.altCardIds.join(', '))}">
-               +${aliasCount} linked alias${aliasCount === 1 ? '' : 'es'}
-             </span>` 
-          : "";
 
         const totalHeld = distinctDates.length;
         const attendedCount = stats.totalAttendedDates;
@@ -2996,6 +3038,7 @@
           <tr class="hover:bg-slate-750/70 transition-colors">
             <td class="p-3.5">
               <button type="button" data-action="view-history" data-student-id="${safeId}"
+                title="View attendance history & keycard ID"
                 class="font-semibold text-white hover:text-indigo-400 flex items-center gap-2 group transition text-left">
                 <span>${escapeHtml(s.name)}</span>
                 <i data-lucide="history" class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition"></i>
@@ -3005,10 +3048,6 @@
               <div class="flex flex-wrap gap-1 items-center">
                 ${progBadgesHtml}
               </div>
-            </td>
-            <td class="p-3.5 font-mono text-slate-400">
-              <span>${escapeHtml(s.cardId)}</span>
-              ${aliasTagHtml}
             </td>
             <td class="p-3.5">${attendanceRateHtml}</td>
             <td class="p-3.5 text-right whitespace-nowrap">
