@@ -840,7 +840,7 @@
       </div>
 
       <div class="border-t border-slate-700 pt-4 mt-4 flex justify-between items-center">
-        <span class="text-xs text-slate-500 font-mono">Documentation Version: v2.3.0</span>
+        <span class="text-xs text-slate-500 font-mono">Documentation Version: v2.3.1</span>
         <button id="closeUserManualFooterBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-5 py-2 rounded-lg text-sm transition">
           Close Manual
         </button>
@@ -1328,6 +1328,23 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function formatLastFirstName(fullName, firstName = "", lastName = "") {
+      const f = (firstName || "").trim();
+      const l = (lastName || "").trim();
+      if (l && f) return `${l}, ${f}`;
+      if (l) return l;
+
+      const cleaned = String(fullName || "").trim();
+      if (!cleaned) return "Unknown Student";
+      if (cleaned.includes(",")) return cleaned;
+
+      const parts = cleaned.split(/\s+/);
+      if (parts.length === 1) return parts[0];
+      const last = parts.pop();
+      const first = parts.join(" ");
+      return `${last}, ${first}`;
     }
 
     async function runChunkedBatch(operations) {
@@ -1974,7 +1991,7 @@
 
     // ================= [JS-SECTION: DAILY TAPS BREAKDOWN MODAL] =================
     function showDailyTaps(studentName, dateStr, taps, cardId = "") {
-      dailyTapsStudentName.textContent = studentName;
+      dailyTapsStudentName.textContent = formatLastFirstName(studentName);
       dailyTapsDate.textContent = dateStr;
 
       const dailyTapsCardEl = document.getElementById("dailyTapsCardId");
@@ -2451,9 +2468,10 @@
       const buildOptions = (selectedId) => sorted.map(s => {
         const aliasText = s.altCardIds && s.altCardIds.length ? ` (+${s.altCardIds.length} alias)` : "";
         const progsText = getStudentPrograms(s).join(", ");
+        const displayName = formatLastFirstName(s.name, s.firstName, s.lastName);
         return `
           <option value="${escapeHtml(s.id)}" ${s.id === selectedId ? 'selected' : ''}>
-            ${escapeHtml(s.name)} [${escapeHtml(progsText)}] (Keycard: ${escapeHtml(s.cardId)}${escapeHtml(aliasText)})
+            ${escapeHtml(displayName)} [${escapeHtml(progsText)}] (Keycard: ${escapeHtml(s.cardId)}${escapeHtml(aliasText)})
           </option>
         `;
       }).join("");
@@ -2480,11 +2498,14 @@
 
       if (!primary || !secondary) return;
 
-      const confirmMsg = `Are you sure you want to merge "${secondary.name}" into "${primary.name}"?\n\n` +
-        `• All attendance logs from ${secondary.name} will be merged under ${primary.name}.\n` +
+      const primaryDisplay = formatLastFirstName(primary.name, primary.firstName, primary.lastName);
+      const secondaryDisplay = formatLastFirstName(secondary.name, secondary.firstName, secondary.lastName);
+
+      const confirmMsg = `Are you sure you want to merge "${secondaryDisplay}" into "${primaryDisplay}"?\n\n` +
+        `• All attendance logs from ${secondaryDisplay} will be merged under ${primaryDisplay}.\n` +
         `• Enrolled programs will be combined.\n` +
-        `• Keycard ID "${secondary.cardId}" will become an active alias for ${primary.name}.\n` +
-        `• Both keycards will check in ${primary.name} at the scanner.\n\n` +
+        `• Keycard ID "${secondary.cardId}" will become an active alias for ${primaryDisplay}.\n` +
+        `• Both keycards will check in ${primaryDisplay} at the scanner.\n\n` +
         `This cannot be undone.`;
 
       if (!confirm(confirmMsg)) return;
@@ -2600,7 +2621,7 @@
       } else {
         manualStudentSelect.innerHTML = eligibleStudents.map(s => `
           <option value="${escapeHtml(s.id)}">
-            ${escapeHtml(s.name)} (Keycard: ${escapeHtml(s.cardId)})
+            ${escapeHtml(formatLastFirstName(s.name, s.firstName, s.lastName))} (Keycard: ${escapeHtml(s.cardId)})
           </option>
         `).join("");
         manualStudentSelect.classList.remove("hidden");
@@ -2828,12 +2849,20 @@
 
     function getLastName(fullName) {
       if (!fullName) return "";
-      const parts = fullName.trim().split(/\s+/);
+      const cleaned = fullName.trim();
+      if (cleaned.includes(",")) {
+        return cleaned.split(",")[0].trim().toLowerCase();
+      }
+      const parts = cleaned.split(/\s+/);
       return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : parts[0].toLowerCase();
     }
     function getFirstName(fullName) {
       if (!fullName) return "";
-      const parts = fullName.trim().split(/\s+/);
+      const cleaned = fullName.trim();
+      if (cleaned.includes(",")) {
+        return cleaned.split(",").slice(1).join(",").trim().toLowerCase();
+      }
+      const parts = cleaned.split(/\s+/);
       return parts[0].toLowerCase();
     }
 
@@ -2909,10 +2938,16 @@
         dayLogs.forEach(log => {
           const key = log.cardId || log.studentName;
           const entryType = log.entryType || "card";
+          const matchedStudent = cachedStudents.find(s =>
+            (log.cardId && (s.cardId === log.cardId || (s.altCardIds && s.altCardIds.includes(log.cardId))))
+          );
+          const displayName = matchedStudent
+            ? formatLastFirstName(matchedStudent.name, matchedStudent.firstName, matchedStudent.lastName)
+            : formatLastFirstName(log.studentName);
           
           if (!studentMap[key]) {
             studentMap[key] = {
-              studentName: log.studentName || "Unknown Student",
+              studentName: displayName,
               cardId: log.cardId || "",
               program: log.program || "V5",
               taps: [{ time: log.localTime || "", type: entryType }],
@@ -3221,6 +3256,7 @@
         const stats = s.stats;
         const enrolled = getStudentPrograms(s);
         const safeId = escapeHtml(s.id);
+        const formattedStudentName = formatLastFirstName(s.name, s.firstName, s.lastName);
 
         const progBadgesHtml = enrolled.map(p => `
           <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${getProgramBadgeClass(p)} ${p === selectedProgramFilter ? 'ring-1 ring-white/50' : 'opacity-80'}">
@@ -3274,7 +3310,7 @@
               <button type="button" data-action="view-history" data-student-id="${safeId}"
                 title="View attendance history & keycard ID"
                 class="font-semibold text-white hover:text-indigo-400 flex items-center gap-2 group transition text-left">
-                <span>${escapeHtml(s.name)}</span>
+                <span>${escapeHtml(formattedStudentName)}</span>
                 <i data-lucide="history" class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition"></i>
               </button>
             </td>
@@ -3385,7 +3421,7 @@
         return a.localeCompare(b);
       });
 
-      historyStudentName.textContent = studentObj.name;
+      historyStudentName.textContent = formatLastFirstName(studentObj.name, studentObj.firstName, studentObj.lastName);
       historyProgramBadges.innerHTML = enrolled.map(p => `
         <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getProgramBadgeClass(p)}">${escapeHtml(p)}</span>
       `).join(" ");
@@ -3579,7 +3615,7 @@
     // ================= [JS-SECTION: DELETE SINGLE STUDENT PROFILE] =================
     async function deleteStudent(id) {
       const student = cachedStudents.find(s => s.id === id);
-      const studentName = student ? student.name : "this student";
+      const studentName = student ? formatLastFirstName(student.name, student.firstName, student.lastName) : "this student";
       const cardId = student ? student.cardId : null;
 
       if (!confirm(`Delete profile for "${studentName}" AND all of their attendance records across all dates? This cannot be undone.`)) return;
